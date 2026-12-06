@@ -65,19 +65,6 @@ export default function PhoneBooking() {
         ))}
       </div>
 
-      {/* Floating cards (large screens) */}
-      <div className="hidden xl:flex animate-float-slow absolute -right-10 top-32 z-20 items-center gap-3 rounded-xl bg-warm-ivory text-on-warm-ivory px-4 py-3 border border-outline-variant shadow-xl max-w-xs">
-        <div className="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
-          <span className="material-symbols-outlined text-headline-sm" aria-hidden="true">
-            notifications_active
-          </span>
-        </div>
-        <div className="flex flex-col">
-          <span className="font-label text-label-md text-on-surface">یادآور خودکار پیامکی</span>
-          <span className="font-body text-body-sm text-on-surface-variant">فردا ساعت ۱۱:۳۰</span>
-        </div>
-      </div>
-
       <div className="hidden xl:flex animate-float-delayed absolute -left-10 bottom-16 z-20 items-center gap-3 rounded-xl bg-dark-green text-on-dark-green px-4 py-3 border border-accent/50 shadow-xl">
         <div className="w-9 h-9 rounded-full bg-mint text-on-mint flex items-center justify-center shrink-0">
           <span className="material-symbols-outlined text-headline-sm" aria-hidden="true">

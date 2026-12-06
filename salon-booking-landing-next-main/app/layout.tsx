@@ -30,12 +30,11 @@ export const metadata: Metadata = {
   twitter: { card: "summary", images: ["/images/logo-main.png"] },
   icons: {
     icon: [
-      { url: "/favicon.ico", sizes: "any" },
       { url: "/images/favicon-32.png", type: "image/png", sizes: "32x32" },
       { url: "/images/logo-main.png", type: "image/png", sizes: "1280x1280" },
     ],
-    apple: [{ url: "/images/logo-main.png", type: "image/png" }],
-    shortcut: "/favicon.ico",
+    apple: [{ url: "/images/apple-touch-icon.png", type: "image/png" }],
+    shortcut: "/images/favicon-32.png",
   },
 };
 
@@ -50,16 +49,11 @@ export default async function RootLayout({
       <head>
         <link
           rel="icon"
-          href="/favicon.ico"
-          sizes="any"
-        />
-        <link
-          rel="icon"
           href="/images/favicon-32.png"
           type="image/png"
           sizes="32x32"
         />
-        <link rel="apple-touch-icon" href="/images/logo-main.png" />
+        <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
         <link
           href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
           rel="stylesheet"

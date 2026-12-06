@@ -120,35 +120,6 @@ export default function PricingClient({
       {/* PLANS */}
       <section id="plans-grid" className="bg-warm-ivory text-on-warm-ivory py-16 sm:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="flex flex-wrap items-center justify-between gap-4 mb-8 sm:mb-10 pb-4 border-b border-outline-variant">
-            <span className="font-label text-label-md text-on-surface-variant">
-              وضعیت نمایش داده‌های تعرفه (API):
-            </span>
-            <div className="flex flex-wrap items-center gap-2">
-              {(
-                [
-                  ["ready", "پلن‌های فعال"],
-                  ["loading", "در حال بارگذاری"],
-                  ["error", "حالت خطا"],
-                  ["empty", "حالت خالی"],
-                ] as [ViewState, string][]
-              ).map(([id, label]) => (
-                <button
-                  key={id}
-                  type="button"
-                  onClick={() => setPreview(id)}
-                  className={
-                    "rounded-full px-3 sm:px-4 py-1.5 font-label text-label-sm transition-colors " +
-                    (preview === id
-                      ? "bg-primary text-on-primary"
-                      : "bg-surface-container border border-outline-variant text-on-surface")
-                  }
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
-          </div>
 
           {view === "loading" && (
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

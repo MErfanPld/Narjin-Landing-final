@@ -181,27 +181,6 @@ export default function BlogList({ initialArticles }: { initialArticles: Article
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="flex flex-wrap items-center justify-between gap-4 mb-8 sm:mb-10">
             <h2 className="font-headline text-headline-lg text-on-surface">تازه‌ترین مقاله‌ها</h2>
-            <div className="flex flex-wrap items-center gap-2" role="group" aria-label="نمایش حالت‌های فهرست">
-              {stateButtons.map((btn) => {
-                const active = view === btn.key;
-                return (
-                  <button
-                    key={btn.key}
-                    type="button"
-                    aria-pressed={active}
-                    onClick={() => setPreviewState(btn.key)}
-                    className={
-                      "rounded-full px-4 py-1.5 font-label text-label-sm transition-colors cursor-pointer " +
-                      (active
-                        ? "bg-primary text-on-primary border border-primary"
-                        : "bg-warm-ivory border border-outline-variant text-on-surface hover:bg-surface-container")
-                    }
-                  >
-                    {btn.label}
-                  </button>
-                );
-              })}
-            </div>
           </div>
 
           {view === "loading" && (
