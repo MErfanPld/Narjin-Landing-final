@@ -54,10 +54,18 @@ export default async function RootLayout({
           sizes="32x32"
         />
         <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
-          rel="stylesheet"
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap';l.media='print';l.onload=function(){l.media='all';};document.head.appendChild(l);})();",
+          }}
         />
+        <noscript>
+          <link
+            href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+            rel="stylesheet"
+          />
+        </noscript>
       </head>
       <body
         className={`${mainFont.variable} antialiased`}

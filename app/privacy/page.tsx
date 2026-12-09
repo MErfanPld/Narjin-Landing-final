@@ -1,20 +1,14 @@
 import { Metadata } from "next";
 import Link from "next/link";
 
-export const revalidate = 30;
-
-export async function generateMetadata(): Promise<Metadata> {
-  const { getPageContent, pageMetadata, t } = await import("@/lib/content");
-  const page = await getPageContent("legal");
-  const title = t(page.map, "privacy.meta_title", "سیاست حریم خصوصی | نارژین");
-  const description = t(
-    page.map,
-    "privacy.meta_description",
+export const metadata: Metadata = {
+  alternates: { canonical: "/privacy" },
+  title: "سیاست حریم خصوصی | نارژین",
+  description:
     "سیاست حریم خصوصی نارژین درباره جمع‌آوری، استفاده، نگهداری و حفاظت از اطلاعات کاربران و مشتریان سالن‌ها و آرایشگاه‌های زیبایی.",
-  );
-  return pageMetadata({ ...page, seo: { title, description } }, { canonical: "/privacy" });
-}
+};
 
+const LAST_UPDATED = "۱۰ آذر ۱۴۰۵";
 
 const toc = [
   { id: "p1", label: "مقدمه" },
@@ -37,14 +31,7 @@ const ulClass =
   "list-disc pr-6 flex flex-col gap-2 font-body text-body-md text-on-surface-variant leading-relaxed";
 const sectionClass = "flex flex-col gap-3 pt-6 border-t border-outline-variant scroll-mt-28";
 
-export default async function PrivacyPage() {
-  const { getPageContent, t } = await import("@/lib/content");
-  const page = await getPageContent("legal");
-  const m = page.map;
-  const TITLE = t(m, "privacy.title", "{TITLE}");
-  const BREADCRUMB = t(m, "privacy.breadcrumb_label", "حریم خصوصی");
-  const LAST_UPDATED = t(m, "privacy.last_updated", "۱۰ آذر ۱۴۰۵");
-
+export default function PrivacyPage() {
   return (
     <main className="min-h-screen bg-warm-ivory pt-20 pb-20 sm:pb-24">
       {/* Document header banner */}
@@ -58,10 +45,10 @@ export default async function PrivacyPage() {
               خانه
             </Link>
             <span aria-hidden="true">/</span>
-            <span className="text-mint">{BREADCRUMB}</span>
+            <span className="text-mint">حریم خصوصی</span>
           </nav>
           <h1 className="mt-1 font-display text-[28px] leading-[40px] sm:text-display-md text-on-deep-forest">
-            {TITLE}
+            سیاست حفظ حریم خصوصی نارژین
           </h1>
           <span className="font-body text-body-sm text-accent tabular-nums">
             آخرین به‌روزرسانی: {LAST_UPDATED}

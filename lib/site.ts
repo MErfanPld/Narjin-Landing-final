@@ -180,7 +180,7 @@ export async function getSite(): Promise<SiteContent> {
   try {
     const res = await fetch(UPSTREAM, {
       headers: { accept: "application/json" },
-      next: { revalidate: 30 },
+      next: { revalidate: 60 },
       signal: AbortSignal.timeout(8000),
     });
     if (!res.ok) return DEFAULT_SITE;

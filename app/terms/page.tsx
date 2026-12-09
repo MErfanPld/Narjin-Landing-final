@@ -1,20 +1,14 @@
 import { Metadata } from "next";
 import Link from "next/link";
 
-export const revalidate = 30;
+export const metadata: Metadata = {
+  alternates: { canonical: "/terms" },
+  title: "قوانین و مقررات | نارژین",
+  description:
+    "شرایط استفاده از خدمات نارژین، حساب کاربری، پلن‌ها، پرداخت، تعهدات کاربران و مسئولیت‌های طرفین.",
+};
 
-export async function generateMetadata(): Promise<Metadata> {
-  const { getPageContent, pageMetadata, t } = await import("@/lib/content");
-  const page = await getPageContent("legal");
-  const title = t(page.map, "terms.meta_title", "قوانین و مقررات | نارژین");
-  const description = t(
-    page.map,
-    "terms.meta_description",
-    "قوانین و شرایط استفاده از نرم‌افزار مدیریت و نوبت‌دهی آنلاین نارژین برای سالن‌ها و آرایشگاه‌های زیبایی.",
-  );
-  return pageMetadata({ ...page, seo: { title, description } }, { canonical: "/terms" });
-}
-
+const LAST_UPDATED = "۱۰ آذر ۱۴۰۵";
 
 const toc = [
   { id: "t1", label: "مقدمه" },
@@ -39,14 +33,7 @@ const ulClass =
   "list-disc pr-6 flex flex-col gap-2 font-body text-body-md text-on-surface-variant leading-relaxed";
 const sectionClass = "flex flex-col gap-3 pt-6 border-t border-outline-variant scroll-mt-28";
 
-export default async function TermsPage() {
-  const { getPageContent, t } = await import("@/lib/content");
-  const page = await getPageContent("legal");
-  const m = page.map;
-  const TITLE = t(m, "terms.title", "{TITLE}");
-  const BREADCRUMB = t(m, "terms.breadcrumb_label", "قوانین و مقررات");
-  const LAST_UPDATED = t(m, "terms.last_updated", "۱۰ آذر ۱۴۰۵");
-
+export default function TermsPage() {
   return (
     <main className="min-h-screen bg-warm-ivory pt-20 pb-20 sm:pb-24">
       {/* Document header banner */}

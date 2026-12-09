@@ -116,8 +116,8 @@ export default function PhoneBooking() {
                 <span
                   key={n}
                   className={
-                    "h-1.5 rounded-full transition-all " +
-                    (n === stage ? "w-5 bg-primary" : "w-2 bg-outline-variant")
+                    "h-1.5 w-2 rounded-full origin-left transition-transform " +
+                    (n === stage ? "scale-x-[2.5] bg-primary" : "scale-x-100 bg-outline-variant")
                   }
                 />
               ))}
