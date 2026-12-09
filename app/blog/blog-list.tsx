@@ -42,12 +42,64 @@ const stateButtons: { key: ViewState; label: string }[] = [
   { key: "empty", label: "حالت خالی" },
 ];
 
-export default function BlogList({ initialArticles }: { initialArticles: Article[] | null }) {
+export type BlogLabels = {
+  featured?: string;
+  author?: string;
+  authorInitial?: string;
+  readingTimeSuffix?: string;
+  latestTitle?: string;
+  loadMore?: string;
+  loadingMore?: string;
+  untitled?: string;
+  emptyTitle?: string;
+  emptyText?: string;
+  errorTitle?: string;
+  errorText?: string;
+  retry?: string;
+  coverAltPrefix?: string;
+  perPage?: number;
+  loadMoreStep?: number;
+  heroEyebrow?: string;
+  heroTitle?: string;
+  heroSubtitle?: string;
+};
+
+const DEFAULT_LABELS: Required<BlogLabels> = {
+  featured: "مقاله ویژه",
+  author: "نارژین",
+  authorInitial: "ن",
+  readingTimeSuffix: "دقیقه مطالعه",
+  latestTitle: "جدیدترین آموزش‌های مدیریت سالن زیبایی",
+  loadMore: "مشاهده مطالب بیشتر",
+  loadingMore: "در حال بارگذاری...",
+  untitled: "بدون عنوان",
+  emptyTitle: "مقاله‌ای با این مشخصات یافت نشد",
+  emptyText: "به زودی آموزش‌های جدید منتشر خواهد شد.",
+  errorTitle: "امکان بارگذاری مقاله‌ها وجود ندارد",
+  errorText: "دریافت فهرست مقالات با مشکل مواجه شد. لطفاً دوباره تلاش کنید.",
+  retry: "تلاش مجدد",
+  coverAltPrefix: "مقاله نارژین",
+  perPage: 6,
+  loadMoreStep: 3,
+  heroEyebrow: "مجله و آموزش‌ها",
+  heroTitle: "آموزش مدیریت سالن زیبایی",
+  heroSubtitle: "راهنماهای کاربردی برای مدیریت نوبت‌ها، ارتباط با مشتریان و بهبود تجربه رزرو در سالن زیبایی.",
+};
+
+export default function BlogList({
+  initialArticles,
+  labels: labelsProp,
+}: {
+  initialArticles: Article[] | null;
+  labels?: BlogLabels;
+}) {
+  const labels = { ...DEFAULT_LABELS, ...(labelsProp || {}) };
+
   const [articles, setArticles] = useState<Article[]>(initialArticles ?? []);
   const [isLoading, setIsLoading] = useState(initialArticles === null);
   const [error, setError] = useState<string | null>(null);
   const [previewState, setPreviewState] = useState<ViewState | null>(null);
-  const [visiblePosts, setVisiblePosts] = useState(6);
+  const [visiblePosts, setVisiblePosts] = useState(labels.perPage);
   const [isLoadingMore, setIsLoadingMore] = useState(false);
 
   const load = useCallback(async () => {
@@ -101,7 +153,7 @@ export default function BlogList({ initialArticles }: { initialArticles: Article
   const loadMorePosts = () => {
     setIsLoadingMore(true);
     setTimeout(() => {
-      setVisiblePosts((prev) => Math.min(prev + 3, rest.length));
+      setVisiblePosts((prev) => Math.min(prev + labels.loadMoreStep, rest.length))
       setIsLoadingMore(false);
     }, 600);
   };
@@ -118,14 +170,11 @@ export default function BlogList({ initialArticles }: { initialArticles: Article
         />
         <div className="absolute inset-0 bg-gradient-to-t from-deep-forest via-deep-forest/80 to-deep-forest/70 pointer-events-none" />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 flex flex-col gap-4">
-          <span className="font-label text-label-md text-mint">مجله تخصصی مدیران سالن‌ها و آرایشگاه‌های زیبایی</span>
+          <span className="font-label text-label-md text-mint">{labels.heroEyebrow}</span>
           <h1 className="mt-1 font-display text-[32px] leading-[44px] sm:text-display-lg text-on-deep-forest">
-            آموزش‌ها
+            {labels.heroTitle}
           </h1>
-          <p className="font-body text-body-lg text-mint/90 max-w-2xl leading-8">
-            راهکارهای عملی برای افزایش فروش، مدیریت حرفه‌ای پرسنل، کاهش کنسلی نوبت‌ها و ساخت یک برند
-            ماندگار در صنعت زیبایی.
-          </p>
+          <p className="font-body text-body-lg text-mint/90 max-w-2xl leading-8">{labels.heroSubtitle}</p>
         </div>
       </section>
 
@@ -142,7 +191,7 @@ export default function BlogList({ initialArticles }: { initialArticles: Article
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
                     src={coverFor(featured, 2, true) as string}
-                    alt={featured.title || "مقاله ویژه نارژین"}
+                    alt={featured.title || "{labels.featured} نارژین"}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 ) : null}
@@ -150,14 +199,14 @@ export default function BlogList({ initialArticles }: { initialArticles: Article
               <div className="lg:col-span-5 flex flex-col gap-4 min-w-0">
                 <div className="flex flex-wrap items-center gap-3">
                   <span className="rounded-full bg-primary text-on-primary px-3 py-1 font-label text-label-sm">
-                    مقاله ویژه
+                    {labels.featured}
                   </span>
                   <span className="font-body text-body-sm text-on-surface-variant tabular-nums">
                     {formatDate(featured.created_at)}
                   </span>
                 </div>
                 <h2 className="font-display text-headline-md sm:text-headline-lg text-on-surface group-hover:text-primary transition-colors">
-                  {featured.title || "بدون عنوان"}
+                  {featured.title || "{labels.untitled}"}
                 </h2>
                 <p className="font-body text-body-md text-on-surface-variant leading-7">
                   {excerpt(featured.meta_description || featured.content || "", 140)}
@@ -167,7 +216,7 @@ export default function BlogList({ initialArticles }: { initialArticles: Article
                     ن
                   </span>
                   <span className="font-label text-label-md text-on-surface">
-                    نارژین • {readingTime(featured.content)} دقیقه مطالعه
+                    نارژین • {readingTime(featured.content)} {labels.readingTimeSuffix}
                   </span>
                 </div>
               </div>
@@ -180,7 +229,7 @@ export default function BlogList({ initialArticles }: { initialArticles: Article
       <section className="bg-soft-mint text-on-soft-mint py-14 sm:py-20 border-t border-outline-variant">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="flex flex-wrap items-center justify-between gap-4 mb-8 sm:mb-10">
-            <h2 className="font-headline text-headline-lg text-on-surface">تازه‌ترین مقاله‌ها</h2>
+            <h2 className="font-headline text-headline-lg text-on-surface">{labels.latestTitle}</h2>
           </div>
 
           {view === "loading" && (
@@ -208,7 +257,7 @@ export default function BlogList({ initialArticles }: { initialArticles: Article
                 cloud_off
               </span>
               <h3 className="font-headline text-headline-md text-on-surface">
-                امکان بارگذاری مقاله‌ها وجود ندارد
+                {labels.errorTitle}
               </h3>
               <p className="font-body text-body-md text-on-surface-variant">
                 {error || "لطفاً چند لحظه دیگر مجدداً تلاش کنید."}
@@ -218,7 +267,7 @@ export default function BlogList({ initialArticles }: { initialArticles: Article
                 onClick={() => void load()}
                 className="mt-2 inline-flex items-center gap-2 rounded-full bg-primary text-on-primary px-6 py-2.5 font-label text-label-lg hover:bg-dark-green transition-colors cursor-pointer"
               >
-                تلاش مجدد
+                {labels.retry}
               </button>
             </div>
           )}
@@ -229,10 +278,10 @@ export default function BlogList({ initialArticles }: { initialArticles: Article
                 article
               </span>
               <h3 className="font-headline text-headline-md text-on-surface">
-                مقاله‌ای با این مشخصات یافت نشد
+                {labels.emptyTitle}
               </h3>
               <p className="font-body text-body-md text-on-surface-variant">
-                به زودی آموزش‌های جدید منتشر خواهد شد.
+                به زودی {labels.heroTitle}ی جدید منتشر خواهد شد.
               </p>
             </div>
           )}
@@ -272,7 +321,7 @@ export default function BlogList({ initialArticles }: { initialArticles: Article
                             {formatDate(post.created_at)}
                           </span>
                           <h3 className="font-headline text-headline-sm text-on-surface group-hover:text-primary transition-colors">
-                            {post.title || "بدون عنوان"}
+                            {post.title || "{labels.untitled}"}
                           </h3>
                           <p className="font-body text-body-sm text-on-surface-variant leading-6">
                             {excerpt(post.meta_description || post.content || "", 110)}
@@ -305,7 +354,7 @@ export default function BlogList({ initialArticles }: { initialArticles: Article
                     disabled={isLoadingMore}
                     className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-warm-ivory px-7 py-3 font-label text-label-lg text-primary transition-colors hover:bg-surface-container disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                   >
-                    <span>{isLoadingMore ? "در حال بارگذاری..." : "مشاهده مطالب بیشتر"}</span>
+                    <span>{isLoadingMore ? "{labels.loadingMore}" : "{labels.loadMore}"}</span>
                     <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
                       expand_more
                     </span>

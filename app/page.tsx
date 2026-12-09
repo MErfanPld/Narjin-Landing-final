@@ -37,15 +37,25 @@ const metadata: Metadata = {
 };
 
 // محتوا از API (پنل مدیریت) می‌آید و هر ۶۰ ثانیه تازه می‌شود
-export const revalidate = 60;
+export const revalidate = 30;
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { settings } = await getSite();
+  const [{ settings }, page] = await Promise.all([
+    getSite(),
+    import("@/lib/content").then((m) => m.getPageContent("home")),
+  ]);
+  const title = page.seo.title || settings.meta_title || metadata.title;
+  const description = page.seo.description || settings.meta_description || metadata.description;
   return {
     ...metadata,
-    title: settings.meta_title,
-    description: settings.meta_description,
-    openGraph: { ...metadata.openGraph, title: settings.meta_title, description: settings.meta_description, images: [{ url: "/images/logo-main.png", width: 1280, height: 1280, alt: "لوگوی نارژین" }] },
+    title,
+    description,
+    openGraph: {
+      ...metadata.openGraph,
+      title: typeof title === "string" ? title : settings.meta_title,
+      description: typeof description === "string" ? description : settings.meta_description,
+      images: [{ url: "/images/logo-main.png", width: 1280, height: 1280, alt: "لوگوی نارژین" }],
+    },
   };
 }
 
