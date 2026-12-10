@@ -2,6 +2,9 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { getSite, toFaDigits } from "@/lib/site";
 
+// اطلاعات تماس از API (پنل مدیریت) می‌آید و هر ۱۰ ثانیه تازه می‌شود.
+export const revalidate = 10;
+
 export const metadata: Metadata = {
   alternates: { canonical: "/about" },
   title: "درباره نارژین | نرم‌افزار مدیریت و نوبت‌دهی آنلاین سالن زیبایی و آرایشگاه",

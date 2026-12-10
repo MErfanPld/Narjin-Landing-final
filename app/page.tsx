@@ -36,8 +36,8 @@ const metadata: Metadata = {
   },
 };
 
-// محتوا از API (پنل مدیریت) می‌آید و هر ۶۰ ثانیه تازه می‌شود
-export const revalidate = 60;
+// محتوا از API (پنل مدیریت) می‌آید و هر ۱۰ ثانیه تازه می‌شود تا تغییرات پنل سریع دیده شود
+export const revalidate = 10;
 
 export async function generateMetadata(): Promise<Metadata> {
   const { settings } = await getSite();
