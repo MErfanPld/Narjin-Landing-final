@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { toFaDigits, type SiteContent } from "@/lib/site";
+import { type ContentMap, arr, txt } from "@/lib/content";
+import { toFaDigits } from "@/lib/site";
 
 interface FormData {
   full_name: string;
@@ -10,20 +11,16 @@ interface FormData {
   message: string;
 }
 
-const subjectOptions = [
-  "درخواست دموی رایگان",
-  "مشاوره انتخاب پلن",
-  "خرید اشتراک",
-  "پشتیبانی فنی",
-  "سایر",
-];
-
 const fieldClass =
   "w-full rounded-md bg-surface-container-low border border-outline-variant px-4 py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none disabled:opacity-60 min-h-[48px]";
 
-export default function ContactForm({ site }: { site: SiteContent }) {
-  const st = site.settings;
-  const wa = st.whatsapp ? `https://wa.me/${st.whatsapp}` : "";
+export default function ContactForm({ c }: { c: ContentMap }) {
+  const phone = txt(c, "contact.phone");
+  const whatsapp = txt(c, "contact.whatsapp");
+  const wa = whatsapp ? `https://wa.me/${whatsapp}` : "";
+  const subjectOptions = arr<{ text: string }>(c, "contact.form.subjects")
+    .map((s) => s.text)
+    .filter((s): s is string => Boolean(s));
 
   const [formData, setFormData] = useState<FormData>({
     full_name: "",
@@ -49,16 +46,12 @@ export default function ContactForm({ site }: { site: SiteContent }) {
       });
       const data = await response.json();
       if (!response.ok) {
-        throw new Error(data.message || data.error || "خطا در ارسال پیام");
+        throw new Error(data.message || data.error || txt(c, "contact.form.error_text"));
       }
       setIsSuccess(true);
       setFormData({ full_name: "", phone: "", subject: "", message: "" });
     } catch (err) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : "خطا در ارتباط با سرور. لطفاً اتصال اینترنت را بررسی کنید.",
-      );
+      setError(err instanceof Error ? err.message : txt(c, "contact.form.error_text"));
     } finally {
       setIsLoading(false);
     }
@@ -70,6 +63,9 @@ export default function ContactForm({ site }: { site: SiteContent }) {
     setFormData({ ...formData, [e.target.id]: e.target.value });
   };
 
+  const note = txt(c, "contact.form.note");
+  const privacyNote = txt(c, "contact.form.privacy_note");
+
   return (
     <section
       id="contact"
@@ -77,34 +73,35 @@ export default function ContactForm({ site }: { site: SiteContent }) {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-start">
         <div className="lg:col-span-5 flex flex-col gap-5 sm:gap-6 min-w-0">
-          <span className="font-label text-label-md text-primary">همراهی و مشاوره تخصصی</span>
+          <span className="font-label text-label-md text-primary">{txt(c, "contact.eyebrow")}</span>
           <h2 className="font-display text-[26px] leading-[1.55] sm:text-display-md text-on-surface text-balance">
-            {st.contact_title || "آماده پاسخ‌گویی به شما هستیم"}
+            {txt(c, "contact.title")}
           </h2>
           <p className="font-body text-body-md sm:text-body-lg text-on-surface-variant">
-            {st.contact_subtitle ||
-              "برای دریافت مشاوره راه‌اندازی، دموی اختصاصی یا پرسش درباره تعرفه‌ها، با تیم پشتیبانی ۲۴ ساعته نارژین در ارتباط باشید."}
+            {txt(c, "contact.subtitle")}
           </p>
 
           <div className="flex flex-col gap-4 pt-2">
-            <a
-              href={`tel:${st.phone}`}
-              className="rounded-xl bg-warm-ivory border border-outline-variant p-4 sm:p-5 flex items-center gap-4 hover:border-primary transition-colors"
-            >
-              <span className="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
-                <span className="material-symbols-outlined text-headline-sm" aria-hidden="true">
-                  call
+            {phone && (
+              <a
+                href={`tel:${phone}`}
+                className="rounded-xl bg-warm-ivory border border-outline-variant p-4 sm:p-5 flex items-center gap-4 hover:border-primary transition-colors"
+              >
+                <span className="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
+                  <span className="material-symbols-outlined text-headline-sm" aria-hidden="true">
+                    call
+                  </span>
                 </span>
-              </span>
-              <span>
-                <span className="block font-label text-label-sm text-on-surface-variant">
-                  تلفن پشتیبانی ۲۴ ساعته
+                <span>
+                  <span className="block font-label text-label-sm text-on-surface-variant">
+                    {txt(c, "contact.phone_label")}
+                  </span>
+                  <span className="font-headline text-headline-sm text-on-surface tabular-nums">
+                    {toFaDigits(phone)}
+                  </span>
                 </span>
-                <span className="font-headline text-headline-sm text-on-surface tabular-nums">
-                  {toFaDigits(st.phone)}
-                </span>
-              </span>
-            </a>
+              </a>
+            )}
 
             {wa && (
               <a
@@ -120,9 +117,11 @@ export default function ContactForm({ site }: { site: SiteContent }) {
                     </span>
                   </span>
                   <span>
-                    <span className="block font-label text-label-sm text-accent">گفت‌وگوی سریع</span>
+                    <span className="block font-label text-label-sm text-accent">
+                      {txt(c, "contact.whatsapp_label")}
+                    </span>
                     <span className="font-headline text-headline-sm text-on-deep-forest">
-                      ارتباط مستقیم در واتساپ
+                      {txt(c, "contact.whatsapp_title")}
                     </span>
                   </span>
                 </span>
@@ -137,7 +136,7 @@ export default function ContactForm({ site }: { site: SiteContent }) {
         <div className="lg:col-span-7 rounded-[24px] bg-warm-ivory border border-outline-variant p-5 sm:p-8 lg:p-10 min-w-0">
           {isSuccess && (
             <div className="mb-4 rounded-md border border-success/30 bg-mint p-3 text-center font-label text-label-md text-on-mint">
-              پیام شما با موفقیت ثبت شد! به‌زودی با شما تماس می‌گیریم.
+              {txt(c, "contact.form.success_text")}
             </div>
           )}
           {error && (
@@ -148,13 +147,15 @@ export default function ContactForm({ site }: { site: SiteContent }) {
 
           <form className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6" onSubmit={handleSubmit}>
             <label className="flex flex-col gap-2">
-              <span className="font-label text-label-md text-on-surface">نام و نام خانوادگی *</span>
+              <span className="font-label text-label-md text-on-surface">
+                {txt(c, "contact.form.name_label")}
+              </span>
               <input
                 id="full_name"
                 type="text"
                 required
                 autoComplete="name"
-                placeholder="مثلاً: سارا محمدی"
+                placeholder={txt(c, "contact.form.name_placeholder")}
                 value={formData.full_name}
                 onChange={handleChange}
                 disabled={isLoading}
@@ -163,14 +164,16 @@ export default function ContactForm({ site }: { site: SiteContent }) {
             </label>
 
             <label className="flex flex-col gap-2">
-              <span className="font-label text-label-md text-on-surface">شماره تماس *</span>
+              <span className="font-label text-label-md text-on-surface">
+                {txt(c, "contact.form.phone_label")}
+              </span>
               <input
                 id="phone"
                 type="tel"
                 inputMode="tel"
                 required
                 autoComplete="tel"
-                placeholder="۰۹۱۲۳۴۵۶۷۸۹"
+                placeholder={txt(c, "contact.form.phone_placeholder")}
                 value={formData.phone}
                 onChange={handleChange}
                 disabled={isLoading}
@@ -179,7 +182,9 @@ export default function ContactForm({ site }: { site: SiteContent }) {
             </label>
 
             <label className="sm:col-span-2 flex flex-col gap-2">
-              <span className="font-label text-label-md text-on-surface">موضوع *</span>
+              <span className="font-label text-label-md text-on-surface">
+                {txt(c, "contact.form.subject_label")}
+              </span>
               <select
                 id="subject"
                 required
@@ -189,7 +194,7 @@ export default function ContactForm({ site }: { site: SiteContent }) {
                 className={fieldClass}
               >
                 <option value="" disabled>
-                  انتخاب موضوع
+                  {txt(c, "contact.form.subject_placeholder")}
                 </option>
                 {subjectOptions.map((o) => (
                   <option key={o} value={o}>
@@ -200,12 +205,14 @@ export default function ContactForm({ site }: { site: SiteContent }) {
             </label>
 
             <label className="sm:col-span-2 flex flex-col gap-2">
-              <span className="font-label text-label-md text-on-surface">پیام شما *</span>
+              <span className="font-label text-label-md text-on-surface">
+                {txt(c, "contact.form.message_label")}
+              </span>
               <textarea
                 id="message"
                 rows={4}
                 required
-                placeholder="توضیح کوتاهی درباره سالن زیبایی و آرایشگاه خود بنویسید..."
+                placeholder={txt(c, "contact.form.message_placeholder")}
                 value={formData.message}
                 onChange={handleChange}
                 disabled={isLoading}
@@ -219,12 +226,19 @@ export default function ContactForm({ site }: { site: SiteContent }) {
                 disabled={isLoading}
                 className="rounded-full bg-primary text-on-primary px-7 sm:px-8 py-3.5 font-label text-label-lg hover:bg-dark-green transition-colors disabled:opacity-60"
               >
-                {isLoading ? "در حال ارسال..." : "ارسال پیام و درخواست مشاوره"}
+                {isLoading
+                  ? txt(c, "contact.form.sending_text")
+                  : txt(c, "contact.form.submit_text")}
               </button>
-              <span className="font-label text-label-sm text-on-surface-variant">
-                پاسخ‌گویی در تمام روزهای هفته
-              </span>
+              {note && (
+                <span className="font-label text-label-sm text-on-surface-variant">{note}</span>
+              )}
             </div>
+            {privacyNote && (
+              <p className="sm:col-span-2 font-body text-label-sm text-on-surface-variant">
+                {privacyNote}
+              </p>
+            )}
           </form>
         </div>
       </div>
