@@ -1,155 +1,26 @@
+<<<<<<< HEAD
 "use client";
 
 import { useState } from "react";
 import Link from "next/link";
-import { FEATURE_FAQS } from "./faqs";
+import { type ContentMap, arr, txt } from "@/lib/content";
 
 type Feature = {
-  id: number;
-  cat: string;
-  wide?: boolean;
-  icon: string;
+  icon?: string;
   badge?: string;
-  title: string;
-  desc: string;
+  title?: string;
+  description?: string;
+  number?: number;
+  category?: string;
+  wide?: boolean;
   tone?: "deep" | "green" | "surface" | "surfaceLow";
+  is_visible?: boolean;
 };
 
-const features: Feature[] = [
-  {
-    id: 1,
-    cat: "booking",
-    wide: true,
-    icon: "calendar_month",
-    badge: "نوبت‌دهی",
-    title: "۱. رزرو آنلاین ۲۴ ساعته با لینک اختصاصی",
-    desc: "صفحه اختصاصی سالن و آرایشگاه شما با آدرس narjin.ir برای قرار دادن در بیو اینستاگرام و واتساپ تا مشتریان در هر ساعت شبانه‌روز نوبت بگیرند.",
-    tone: "deep",
-  },
-  {
-    id: 2,
-    cat: "booking",
-    icon: "notifications_active",
-    title: "۲. پیامک یادآور خودکار",
-    desc: "ارسال خودکار پیامک تأیید و یادآوری ۲۴ ساعت و ۲ ساعت پیش از مراجعه با نام سالن و آرایشگاه شما.",
-    tone: "surface",
-  },
-  {
-    id: 3,
-    cat: "booking",
-    icon: "event_busy",
-    title: "۳. جلوگیری از تداخل زمانی",
-    desc: "محاسبه دقیق مدت زمان هر خدمت و مسدودسازی خودکار بازه‌های پرشده در تقویم متخصص.",
-    tone: "surfaceLow",
-  },
-  {
-    id: 4,
-    cat: "booking",
-    icon: "payments",
-    title: "۴. دریافت بیعانه آنلاین",
-    desc: "امکان دریافت پیش‌پرداخت هنگام رزرو برای خدمات تخصصی و جلوگیری از کنسلی بی‌دلیل.",
-    tone: "surfaceLow",
-  },
-  {
-    id: 5,
-    cat: "management",
-    icon: "groups",
-    title: "۵. برنامه‌ریزی یکپارچه پرسنل",
-    desc: "تعریف شیفت‌ها، مرخصی‌ها و روزهای کاری مستقل برای هر یک از متخصصان سالن و آرایشگاه.",
-    tone: "surface",
-  },
-  {
-    id: 6,
-    cat: "management",
-    icon: "spa",
-    title: "۶. مدیریت منوی خدمات و تعرفه‌ها",
-    desc: "دسته‌بندی خدمات زیبایی با قیمت، مدت زمان اجرا و اختصاص به متخصصان مربوطه.",
-    tone: "surfaceLow",
-  },
-  {
-    id: 7,
-    cat: "management",
-    icon: "storefront",
-    title: "۷. پشتیبانی از چند شعبه",
-    desc: "مدیریت متمرکز تمام شعبه‌های سالن زیبایی و آرایشگاه از یک پنل مدیریتی واحد.",
-    tone: "surfaceLow",
-  },
-  {
-    id: 8,
-    cat: "management",
-    icon: "admin_panel_settings",
-    title: "۸. سطوح دسترسی پیشرفته",
-    desc: "تعیین دقیق دسترسی پذیرش، مدیر سالن و آرایشگاه و هر متخصص به تقویم و اطلاعات مالی.",
-    tone: "surface",
-  },
-  {
-    id: 9,
-    cat: "reports",
-    wide: true,
-    icon: "analytics",
-    badge: "گزارش‌گیری",
-    title: "۹. گزارش‌های شفاف درآمد و پورسانت پرسنل",
-    desc: "محاسبه خودکار سهم سالن و آرایشگاه و درصد پورسانت هر متخصص در پایان روز یا ماه، بدون نیاز به اکسل و حساب‌وکتاب دستی.",
-    tone: "green",
-  },
-  {
-    id: 10,
-    cat: "reports",
-    icon: "pie_chart",
-    title: "۱۰. تحلیل خدمات پرفروش",
-    desc: "شناسایی محبوب‌ترین خدمات و ساعات اوج شلوغی سالن و آرایشگاه برای تصمیم‌گیری دقیق.",
-    tone: "surfaceLow",
-  },
-  {
-    id: 11,
-    cat: "customers",
-    icon: "badge",
-    title: "۱۱. پرونده الکترونیک مشتریان",
-    desc: "ثبت فرمول رنگ، حساسیت‌های پوستی، سوابق مراجعات و یادداشت‌های اختصاصی هر مشتری.",
-    tone: "surface",
-  },
-  {
-    id: 12,
-    cat: "customers",
-    icon: "history",
-    title: "۱۲. تاریخچه کامل مراجعات",
-    desc: "دسترسی فوری به تاریخ، مبلغ و متخصص تمام مراجعات قبلی هر مشتری در یک ثانیه.",
-    tone: "surfaceLow",
-  },
-  {
-    id: 13,
-    cat: "loyalty",
-    icon: "loyalty",
-    title: "۱۳. باشگاه مشتریان و امتیازدهی",
-    desc: "اعطای امتیاز خودکار پس از هر مراجعه و تبدیل مشتریان عادی به مشتریان وفادار.",
-    tone: "surfaceLow",
-  },
-  {
-    id: 14,
-    cat: "loyalty",
-    icon: "cake",
-    title: "۱۴. تبریک تولد و کد تخفیف خودکار",
-    desc: "ارسال پیامک تبریک تولد یا دعوت به ترمیم دوره‌ای همراه با کد تخفیف اختصاصی.",
-    tone: "surface",
-  },
-  {
-    id: 15,
-    cat: "loyalty",
-    icon: "devices",
-    title: "۱۵. دسترسی همه‌جانبه موبایل و وب",
-    desc: "اجرای روان در مرورگر گوشی، تبلت و کامپیوتر بدون نیاز به نصب هیچ برنامه اضافی.",
-    tone: "surfaceLow",
-  },
-];
-
-const tabs = [
-  { id: "all", label: "همه" },
-  { id: "booking", label: "نوبت‌دهی" },
-  { id: "management", label: "مدیریت" },
-  { id: "reports", label: "گزارش‌گیری" },
-  { id: "customers", label: "مشتریان" },
-  { id: "loyalty", label: "وفاداری" },
-];
+type MockSlot = { time?: string; service?: string; customer?: string };
+type MockCard = { label?: string; value?: string };
+type Stat = { label?: string; value?: string };
+type FaqItem = { question: string; answer: string; is_visible?: boolean };
 
 function cardTone(tone: Feature["tone"]) {
   if (tone === "deep") {
@@ -164,47 +35,55 @@ function cardTone(tone: Feature["tone"]) {
   return "bg-surface-container-low border border-outline-variant";
 }
 
-export default function FeaturesPage() {
+export default function FeaturesClient({ c }: { c: ContentMap }) {
   const [active, setActive] = useState("all");
-  const visible = active === "all" ? features : features.filter((f) => f.cat === active);
+  const features = arr<Feature>(c, "capabilities.items").filter((f) => f.is_visible !== false);
+  const tabs = arr<{ key: string; label: string }>(c, "capabilities.categories");
+  const visible = active === "all" ? features : features.filter((f) => f.category === active);
+  const slots = arr<MockSlot>(c, "hero.mock_calendar.slots");
+  const showcaseStats = arr<Stat>(c, "showcase.stats");
+  const panelCards = arr<MockCard>(c, "showcase.panel_cards");
+  const faqs = arr<FaqItem>(c, "faq.items").filter((f) => f.is_visible !== false);
+  const heroBg = txt(c, "hero.bg_image");
 
   return (
     <main className="bg-surface text-on-surface font-body antialiased">
       {/* HERO */}
       <section className="relative overflow-hidden bg-deep-forest text-on-deep-forest pt-28 sm:pt-32 pb-16 sm:pb-24">
-        <img
-          src="/images/slider-2.jpg"
-          alt=""
-          aria-hidden="true"
-          className="absolute inset-0 w-full h-full object-cover opacity-20 pointer-events-none"
-        />
+        {heroBg && (
+          <img
+            src={heroBg}
+            alt=""
+            aria-hidden="true"
+            className="absolute inset-0 w-full h-full object-cover opacity-20 pointer-events-none"
+          />
+        )}
         <div className="absolute inset-0 bg-gradient-to-b from-deep-forest/85 via-deep-forest/90 to-deep-forest pointer-events-none" />
         <div className="absolute inset-0 bg-grain opacity-70 pointer-events-none" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-12 items-center">
           <div className="lg:col-span-6 flex flex-col items-start gap-5 sm:gap-6 min-w-0">
             <span className="inline-flex items-center gap-2 rounded-full bg-dark-green border border-accent/40 px-4 py-1.5 font-label text-label-sm sm:text-label-md text-mint">
-              ۱۵ قابلیت تخصصی مدیریت سالن و آرایشگاه
+              {txt(c, "hero.badge")}
             </span>
             <h1 className="mt-1 sm:mt-2 font-display text-[32px] leading-[44px] sm:text-display-lg text-on-deep-forest text-balance">
-              امکانات نرم‌افزار مدیریت سالن زیبایی و آرایشگاه نارژین
+              {txt(c, "hero.title")}
             </h1>
             <p className="mt-1 font-body text-body-md sm:text-body-lg text-mint/90 max-w-prose">
-              از نوبت‌دهی آنلاین ۲۴ ساعته تا محاسبه خودکار پورسانت پرسنل و باشگاه وفاداری مشتریان؛
-              همه ابزارهایی که یک سالن و آرایشگاه مدرن نیاز دارد در یک پلتفرم یکپارچه.
+              {txt(c, "hero.subtitle")}
             </p>
             <div className="flex flex-wrap items-center gap-3 sm:gap-4">
               <Link
-                href="/pricing"
+                href={txt(c, "hero.primary_cta_url", "/pricing")}
                 className="rounded-full bg-mint text-on-mint px-6 sm:px-7 py-3.5 font-label text-label-lg hover:bg-soft-mint transition-colors"
               >
-                شروع ۱۴ روز تست رایگان
+                {txt(c, "hero.primary_cta_text")}
               </Link>
               <a
-                href="#capabilities"
+                href={txt(c, "hero.secondary_anchor", "#capabilities")}
                 className="rounded-full border border-accent px-5 sm:px-6 py-3.5 font-label text-label-lg text-mint hover:bg-dark-green transition-colors"
               >
-                بررسی ۱۵ قابلیت
+                {txt(c, "hero.secondary_cta_text")}
               </a>
             </div>
           </div>
@@ -212,50 +91,65 @@ export default function FeaturesPage() {
           <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4 min-w-0">
             <div className="rounded-[24px] bg-warm-ivory text-on-warm-ivory p-5 sm:p-6 border border-outline-variant shadow-2xl flex flex-col gap-4">
               <div className="flex items-center justify-between gap-2">
-                <span className="font-headline text-label-lg text-primary">تقویم امروز سالن و آرایشگاه</span>
+                <span className="font-headline text-label-lg text-primary">
+                  {txt(c, "hero.mock_calendar.title")}
+                </span>
                 <span className="rounded-full bg-mint text-on-mint px-3 py-1 font-label text-label-sm tabular-nums">
-                  ۱۸ نوبت فعال
+                  {txt(c, "hero.mock_calendar.count_label")}
                 </span>
               </div>
               <div className="flex flex-col gap-2.5">
-                <div className="rounded-lg bg-surface-container p-3 border-r-4 border-primary flex items-center justify-between gap-2">
-                  <span className="font-label text-label-md text-on-surface">رنگ و لایت • سارا م.</span>
-                  <span className="font-mono text-label-sm text-primary tabular-nums" dir="ltr">
-                    11:00
-                  </span>
-                </div>
-                <div className="rounded-lg bg-surface-container-low p-3 flex items-center justify-between gap-2">
-                  <span className="font-label text-label-md text-on-surface">فیشال تخصصی • مهسا ر.</span>
-                  <span className="font-mono text-label-sm text-on-surface-variant tabular-nums" dir="ltr">
-                    13:30
-                  </span>
-                </div>
-                <div className="rounded-lg bg-surface-container-low p-3 flex items-center justify-between gap-2">
-                  <span className="font-label text-label-md text-on-surface">کوتاهی ژورنالی • نگین ک.</span>
-                  <span className="font-mono text-label-sm text-on-surface-variant tabular-nums" dir="ltr">
-                    15:00
-                  </span>
-                </div>
+                {slots.map((slot, i) => (
+                  <div
+                    key={`${slot.time}-${i}`}
+                    className={
+                      "rounded-lg p-3 flex items-center justify-between gap-2 " +
+                      (i === 0
+                        ? "bg-surface-container border-r-4 border-primary"
+                        : "bg-surface-container-low")
+                    }
+                  >
+                    <span className="font-label text-label-md text-on-surface">
+                      {slot.service}
+                      {slot.customer ? ` • ${slot.customer}` : ""}
+                    </span>
+                    <span
+                      className={
+                        "font-mono text-label-sm tabular-nums " +
+                        (i === 0 ? "text-primary" : "text-on-surface-variant")
+                      }
+                      dir="ltr"
+                    >
+                      {slot.time}
+                    </span>
+                  </div>
+                ))}
               </div>
             </div>
 
             <div className="rounded-[24px] bg-dark-green text-on-dark-green p-5 sm:p-6 border border-accent/40 shadow-2xl flex flex-col justify-between gap-5 sm:gap-6">
               <div className="flex items-center justify-between gap-2">
-                <span className="font-label text-label-md text-accent">درآمد لحظه‌ای</span>
+                <span className="font-label text-label-md text-accent">
+                  {txt(c, "hero.mock_revenue.label")}
+                </span>
                 <span className="material-symbols-outlined text-mint" aria-hidden="true">
                   trending_up
                 </span>
               </div>
               <div className="flex flex-col gap-1">
                 <span className="font-display text-headline-lg text-on-deep-forest tabular-nums">
-                  ۴۲,۸۰۰,۰۰۰ ت
+                  {txt(c, "hero.mock_revenue.value")}
                 </span>
-                <span className="font-body text-body-sm text-mint">فروش ثبت‌شده این هفته</span>
+                <span className="font-body text-body-sm text-mint">
+                  {txt(c, "hero.mock_revenue.note")}
+                </span>
               </div>
               <div className="rounded-lg bg-deep-forest p-3 flex items-center justify-between gap-2">
-                <span className="font-label text-label-sm text-mint">نوبت‌های آنلاین</span>
+                <span className="font-label text-label-sm text-mint">
+                  {txt(c, "hero.mock_revenue.online_label")}
+                </span>
                 <span className="font-label text-label-md text-on-deep-forest tabular-nums">
-                  ٪۸۶ خودکار
+                  {txt(c, "hero.mock_revenue.online_value")}
                 </span>
               </div>
             </div>
@@ -268,9 +162,11 @@ export default function FeaturesPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-6 mb-8 sm:mb-12">
             <div>
-              <span className="font-label text-label-md text-primary">نقشه کامل امکانات</span>
+              <span className="font-label text-label-md text-primary">
+                {txt(c, "capabilities.eyebrow")}
+              </span>
               <h2 className="font-display text-[28px] leading-[38px] sm:text-display-md text-on-surface mt-2">
-                همه ۱۵ ابزار تخصصی در ۶ دسته‌بندی
+                {txt(c, "capabilities.title")}
               </h2>
             </div>
 
@@ -281,14 +177,14 @@ export default function FeaturesPage() {
             >
               {tabs.map((t) => (
                 <button
-                  key={t.id}
+                  key={t.key}
                   type="button"
                   role="tab"
-                  aria-selected={active === t.id}
-                  onClick={() => setActive(t.id)}
+                  aria-selected={active === t.key}
+                  onClick={() => setActive(t.key)}
                   className={
                     "relative px-3 sm:px-4 py-2 font-label text-label-md sm:text-label-lg rounded-t-md transition-colors " +
-                    (active === t.id
+                    (active === t.key
                       ? "text-primary border-b-2 border-primary"
                       : "text-on-surface-variant hover:text-primary")
                   }
@@ -304,7 +200,7 @@ export default function FeaturesPage() {
               const dark = f.tone === "deep" || f.tone === "green";
               return (
                 <article
-                  key={f.id}
+                  key={`${f.number}-${f.title}`}
                   className={
                     "rounded-[24px] p-6 sm:p-7 flex flex-col gap-4 " +
                     cardTone(f.tone) +
@@ -332,7 +228,7 @@ export default function FeaturesPage() {
                             (dark ? "text-on-deep-forest" : "text-on-surface")
                           }
                         >
-                          {f.title}
+                          {f.number ? `${f.number}. ${f.title}` : f.title}
                         </h3>
                         <p
                           className={
@@ -340,7 +236,7 @@ export default function FeaturesPage() {
                             (dark ? "text-mint/90" : "text-on-surface-variant")
                           }
                         >
-                          {f.desc}
+                          {f.description}
                         </p>
                       </div>
                     </>
@@ -351,8 +247,10 @@ export default function FeaturesPage() {
                           {f.icon}
                         </span>
                       </span>
-                      <h3 className="font-headline text-headline-sm text-on-surface">{f.title}</h3>
-                      <p className="font-body text-body-sm text-on-surface-variant">{f.desc}</p>
+                      <h3 className="font-headline text-headline-sm text-on-surface">
+                        {f.number ? `${f.number}. ${f.title}` : f.title}
+                      </h3>
+                      <p className="font-body text-body-sm text-on-surface-variant">{f.description}</p>
                     </>
                   )}
                 </article>
@@ -366,23 +264,25 @@ export default function FeaturesPage() {
       <section className="bg-soft-mint text-on-soft-mint py-16 sm:py-24 bg-botanical-grid">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-center">
           <div className="lg:col-span-5 flex flex-col gap-5 min-w-0">
-            <span className="font-label text-label-md text-primary">داشبورد یکپارچه و دسترسی موبایل</span>
+            <span className="font-label text-label-md text-primary">
+              {txt(c, "showcase.eyebrow")}
+            </span>
             <h2 className="font-display text-[28px] leading-[38px] sm:text-display-md text-on-surface">
-              نبض سالن و آرایشگاه خود را از هر کجا در دست بگیرید
+              {txt(c, "showcase.title")}
             </h2>
             <p className="font-body text-body-md sm:text-body-lg text-on-surface-variant">
-              چه پشت میز پذیرش باشید و چه در سفر، گزارش‌های لحظه‌ای فروش، وضعیت صندلی‌های خالی و
-              نوبت‌های آنلاین همیشه همراه شماست.
+              {txt(c, "showcase.description")}
             </p>
             <div className="grid grid-cols-2 gap-4 pt-2">
-              <div className="rounded-xl bg-warm-ivory border border-outline-variant p-4">
-                <span className="block font-display text-headline-md text-primary tabular-nums">۹۹.۹٪</span>
-                <span className="font-body text-body-sm text-on-surface-variant">پایداری سرور و دسترسی</span>
-              </div>
-              <div className="rounded-xl bg-warm-ivory border border-outline-variant p-4">
-                <span className="block font-display text-headline-md text-primary tabular-nums">۳۰ ثانیه</span>
-                <span className="font-body text-body-sm text-on-surface-variant">زمان ثبت نوبت مشتری</span>
-              </div>
+              {showcaseStats.map((s, i) => (
+                <div
+                  key={`${s.label}-${i}`}
+                  className="rounded-xl bg-warm-ivory border border-outline-variant p-4"
+                >
+                  <span className="block font-display text-headline-md text-primary tabular-nums">{s.value}</span>
+                  <span className="font-body text-body-sm text-on-surface-variant">{s.label}</span>
+                </div>
+              ))}
             </div>
           </div>
 
@@ -391,30 +291,26 @@ export default function FeaturesPage() {
               <div className="flex items-center gap-3">
                 <span className="w-3 h-3 rounded-full bg-mint" />
                 <span className="font-headline text-headline-sm text-on-deep-forest">
-                  نمای زنده داشبورد مدیریت نارژین
+                  {txt(c, "showcase.panel_title")}
                 </span>
               </div>
-              <span className="font-mono text-label-sm text-accent">آذر ۱۴۰۵</span>
+              <span className="font-mono text-label-sm text-accent">{txt(c, "showcase.panel_date")}</span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <div className="rounded-xl bg-dark-green p-4 border border-accent/25">
-                <span className="block font-label text-label-sm text-accent">درآمد امروز</span>
-                <span className="font-headline text-headline-md text-mint tabular-nums">۱۲,۴۰۰,۰۰۰ ت</span>
-              </div>
-              <div className="rounded-xl bg-dark-green p-4 border border-accent/25">
-                <span className="block font-label text-label-sm text-accent">نوبت‌های آنلاین</span>
-                <span className="font-headline text-headline-md text-mint tabular-nums">۲۴ نوبت</span>
-              </div>
-              <div className="rounded-xl bg-dark-green p-4 border border-accent/25">
-                <span className="block font-label text-label-sm text-accent">مشتریان جدید</span>
-                <span className="font-headline text-headline-md text-mint tabular-nums">۷ نفر</span>
-              </div>
+              {panelCards.map((card, i) => (
+                <div key={`${card.label}-${i}`} className="rounded-xl bg-dark-green p-4 border border-accent/25">
+                  <span className="block font-label text-label-sm text-accent">{card.label}</span>
+                  <span className="font-headline text-headline-md text-mint tabular-nums">{card.value}</span>
+                </div>
+              ))}
             </div>
-            <img
-              src="/images/slider-2.jpg"
-              alt="فضای سالن زیبایی و آرایشگاه مدرن متصل به نارژین"
-              className="w-full h-48 sm:h-56 object-cover rounded-xl border border-accent/30"
-            />
+            {txt(c, "showcase.image") && (
+              <img
+                src={txt(c, "showcase.image")}
+                alt={txt(c, "showcase.image_alt")}
+                className="w-full h-48 sm:h-56 object-cover rounded-xl border border-accent/30"
+              />
+            )}
           </div>
         </div>
       </section>
@@ -423,10 +319,10 @@ export default function FeaturesPage() {
       <section className="bg-off-white text-on-off-white py-16 sm:py-24">
         <div className="max-w-4xl mx-auto px-4 sm:px-6">
           <h2 className="font-display text-[28px] leading-[38px] sm:text-display-md text-on-surface text-center mb-8 sm:mb-12">
-            سوالات متداول درباره امکانات
+            {txt(c, "faq.title")}
           </h2>
           <div className="flex flex-col gap-3">
-            {FEATURE_FAQS.map((f, i) => (
+            {faqs.map((f, i) => (
               <details
                 key={f.question}
                 name="feat-faq"
@@ -456,24 +352,35 @@ export default function FeaturesPage() {
         <div className="absolute inset-0 bg-grain opacity-70 pointer-events-none" />
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 flex flex-col items-center gap-5 sm:gap-6">
           <h2 className="font-display text-[28px] leading-[40px] sm:text-display-md text-on-deep-forest text-balance">
-            آماده‌اید مدیریت سالن و آرایشگاه خود را هوشمند کنید؟
+            {txt(c, "cta.title")}
           </h2>
           <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
             <Link
-              href="/pricing"
+              href={txt(c, "cta.primary_url", "/pricing")}
               className="rounded-full bg-mint text-on-mint px-7 sm:px-8 py-3.5 sm:py-4 font-label text-label-lg hover:bg-soft-mint transition-colors"
             >
-              شروع ۱۴ روز تست رایگان
+              {txt(c, "cta.primary_text")}
             </Link>
             <Link
-              href="/pricing"
+              href={txt(c, "cta.secondary_url", "/pricing")}
               className="rounded-full border border-accent text-mint px-7 sm:px-8 py-3.5 sm:py-4 font-label text-label-lg hover:bg-dark-green transition-colors"
             >
-              مشاهده تعرفه‌ها
+              {txt(c, "cta.secondary_text")}
             </Link>
           </div>
         </div>
       </section>
     </main>
   );
+=======
+import { getPage } from "@/lib/content";
+import FeaturesClient from "./features-client";
+
+// محتوای صفحه از API v2 (پنل ادمین) می‌آید و هر ۱۰ ثانیه تازه می‌شود.
+export const revalidate = 10;
+
+export default async function FeaturesPage() {
+  const c = await getPage("features");
+  return <FeaturesClient c={c} />;
+>>>>>>> origin/main
 }
