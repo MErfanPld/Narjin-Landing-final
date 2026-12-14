@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { JsonLd, breadcrumb } from "@/lib/jsonld";
+<<<<<<< HEAD
 
 const title = "قیمت نرم‌افزار مدیریت سالن زیبایی و آرایشگاه | تعرفه پلن‌های نارژین";
 const description =
@@ -12,6 +13,15 @@ export const metadata: Metadata = {
   alternates: { canonical: "/pricing" },
   openGraph: { type: "website", locale: "fa_IR", siteName: "نارژین", url: "/pricing", title, description, images: [{ url: "/images/logo-main.png", width: 1280, height: 1280, alt: "لوگوی نارژین" }] },
 };
+=======
+import { getPage, seoFor } from "@/lib/content";
+import { metadataFrom } from "@/lib/seo-meta";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const seo = await getPage("seo");
+  return metadataFrom(seoFor(seo, "pricing"));
+}
+>>>>>>> origin/main
 
 export default function PricingLayout({ children }: { children: ReactNode }) {
   return (

@@ -1,4 +1,4 @@
-import type { SiteContent } from "@/lib/site";
+import { type ContentMap, num, txt } from "@/lib/content";
 import { getPlans } from "@/lib/plans";
 import {
   type Plan,
@@ -15,22 +15,33 @@ function planBullets(plan: Plan): string[] {
     .map(featureLine);
 }
 
-export default async function PricingTeaser({ site }: { site: SiteContent }) {
+export default async function PricingTeaser({ c }: { c: ContentMap }) {
   const plans = await getPlans();
-  const display = plans ? orderPlansForDisplay(plans).slice(0, 3) : [];
+  const maxPlans = num(c, "pricing.max_plans", 3);
+  const display = plans ? orderPlansForDisplay(plans).slice(0, maxPlans) : [];
   const featuredId = display.length ? featuredPlanId(display) : undefined;
+
+  const eyebrow = txt(c, "pricing.eyebrow");
+  const title = txt(c, "pricing.title");
+  const subtitle = txt(c, "pricing.subtitle");
+  const ctaText = txt(c, "pricing.cta_text", "مشاهده و انتخاب پلن");
+  const emptyCta = txt(c, "pricing.empty_cta_text", "مشاهده تعرفه‌ها");
+  const featuredBadge = txt(c, "pricing.featured_badge", "پیشنهاد نارژین");
+  const priceFree = txt(c, "pricing.price_free", "رایگان");
+  const monthly = txt(c, "pricing.period_monthly", "ماهانه");
+  const yearly = txt(c, "pricing.period_yearly", "سالانه");
 
   return (
     <section id="pricing" className="bg-warm-ivory text-on-warm-ivory py-16 sm:py-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14 flex flex-col items-center gap-3 sm:gap-4">
-          <span className="font-label text-label-md text-primary">تعرفه‌های شفاف و انعطاف‌پذیر</span>
+          {eyebrow && <span className="font-label text-label-md text-primary">{eyebrow}</span>}
           <h2 className="font-display text-[26px] leading-[1.55] sm:text-display-md text-on-surface text-balance">
-            {site.settings.pricing_title || "پلن مناسب سالن و آرایشگاه خود را انتخاب کنید"}
+            {title}
           </h2>
-          <p className="font-body text-body-md text-on-surface-variant text-pretty">
-            تمام پلن‌ها با ۱۴ روز تست رایگان و بدون محدودیت شروع می‌شوند.
-          </p>
+          {subtitle && (
+            <p className="font-body text-body-md text-on-surface-variant text-pretty">{subtitle}</p>
+          )}
         </div>
 
         {display.length > 0 ? (
@@ -57,9 +68,9 @@ export default async function PricingTeaser({ site }: { site: SiteContent }) {
                       >
                         {plan.title}
                       </h3>
-                      {featured && (
+                      {featured && featuredBadge && (
                         <span className="rounded-full bg-mint text-on-mint px-3 py-1 font-label text-label-sm shrink-0">
-                          پیشنهاد نارژین
+                          {featuredBadge}
                         </span>
                       )}
                     </div>
@@ -70,9 +81,7 @@ export default async function PricingTeaser({ site }: { site: SiteContent }) {
                           (featured ? "text-mint" : "text-primary")
                         }
                       >
-                        {plan.price > 0
-                          ? plan.price.toLocaleString("fa-IR")
-                          : "رایگان"}
+                        {plan.price > 0 ? plan.price.toLocaleString("fa-IR") : priceFree}
                       </span>
                       <span
                         className={
@@ -81,8 +90,10 @@ export default async function PricingTeaser({ site }: { site: SiteContent }) {
                         }
                       >
                         {plan.price > 0
-                          ? `تومان / ${plan.duration_days === 365 || plan.duration_days === 366 ? "سالانه" : "ماهانه"}`
-                          : "/ ۱۴ روز اول"}
+                          ? `تومان / ${
+                              plan.duration_days === 365 || plan.duration_days === 366 ? yearly : monthly
+                            }`
+                          : `/ ${txt(c, "pricing.period_trial", "۱۴ روز اول")}`}
                       </span>
                     </div>
                     {bullets.length > 0 && (
@@ -124,7 +135,7 @@ export default async function PricingTeaser({ site }: { site: SiteContent }) {
                         : "border border-primary text-primary hover:bg-surface-container")
                     }
                   >
-                    مشاهده و انتخاب پلن
+                    {ctaText}
                   </a>
                 </article>
               );
@@ -136,7 +147,7 @@ export default async function PricingTeaser({ site }: { site: SiteContent }) {
               href="/pricing"
               className="inline-flex rounded-full bg-primary text-on-primary px-7 py-3.5 font-label text-label-lg hover:bg-dark-green transition-colors"
             >
-              مشاهده تعرفه‌ها
+              {emptyCta}
             </a>
           </div>
         )}

@@ -1,11 +1,22 @@
 "use client";
 
 import { useState } from "react";
-import type { SiteContent } from "@/lib/site";
+import { type ContentMap, arr, txt } from "@/lib/content";
 
-export default function Testimonials({ site }: { site: SiteContent }) {
+type Testimonial = {
+  name: string;
+  role: string;
+  text: string;
+  avatar?: string;
+  rating?: number;
+  is_visible?: boolean;
+};
+
+export default function Testimonials({ c }: { c: ContentMap }) {
   const [active, setActive] = useState(0);
-  const list = site.testimonials.length ? site.testimonials : [];
+  const list = arr<Testimonial>(c, "testimonials.items").filter((t) => t.is_visible !== false);
+  const eyebrow = txt(c, "testimonials.eyebrow");
+  const title = txt(c, "testimonials.title");
   const total = list.length;
 
   const move = (dir: number) => {
@@ -29,9 +40,9 @@ export default function Testimonials({ site }: { site: SiteContent }) {
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 sm:gap-6 mb-8 sm:mb-12">
           <div className="flex flex-col gap-3 sm:gap-4">
-            <span className="font-label text-label-md text-accent">تجربه مدیران سالن‌ها و آرایشگاه‌های زیبایی</span>
+            {eyebrow && <span className="font-label text-label-md text-accent">{eyebrow}</span>}
             <h2 className="font-display text-[26px] leading-[1.55] sm:text-display-md text-on-deep-forest text-balance">
-              {site.settings.testimonials_title || "صدای سالن‌داران و آرایشگاه‌داران همراه نارژین"}
+              {title}
             </h2>
           </div>
 
