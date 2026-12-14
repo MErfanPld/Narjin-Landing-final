@@ -1,28 +1,22 @@
-import { type ContentMap, arr, txt } from "@/lib/content";
+import type { SiteContent } from "@/lib/site";
 
 const faDigits = ["۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹", "۱۰"];
 
-export default function Faq({ c }: { c: ContentMap }) {
-  const eyebrow = txt(c, "faq.eyebrow");
-  const title = txt(c, "faq.title");
-  const items = arr<{ question: string; answer: string; is_visible?: boolean }>(c, "faq.items").filter(
-    (f) => f.is_visible !== false,
-  );
-
+export default function Faq({ site }: { site: SiteContent }) {
   return (
     <section id="faq" className="bg-off-white text-on-off-white py-16 sm:py-24">
       <div className="max-w-4xl mx-auto px-4 sm:px-6">
         <div className="text-center mb-8 sm:mb-12 flex flex-col items-center gap-3 sm:gap-4">
-          {eyebrow && <span className="font-label text-label-md text-primary">{eyebrow}</span>}
+          <span className="font-label text-label-md text-primary">پاسخ به پرسش‌های شما</span>
           <h2 className="font-display text-[26px] leading-[1.55] sm:text-display-md text-on-surface text-balance">
-            {title}
+            {site.settings.faq_title || "سوالات متداول"}
           </h2>
         </div>
 
         <div className="flex flex-col gap-3">
-          {items.map((f, i) => (
+          {site.faqs.map((f, i) => (
             <details
-              key={`${f.question}-${i}`}
+              key={f.question}
               name="home-faq"
               open={i === 0}
               className="group rounded-lg bg-warm-ivory border border-outline-variant px-4 sm:px-6 py-4 transition-colors open:bg-surface-container"

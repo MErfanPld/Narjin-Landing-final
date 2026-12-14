@@ -1,30 +1,24 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { type ContentMap, arr, bool, txt } from "@/lib/content";
 
 type Stage = 1 | 2 | 3;
-type Service = { icon?: string; title: string; price?: string };
-type Slot = { time: string };
-type StageTitle = { title: string };
+
+const stageTitles: Record<Stage, string> = {
+  1: "انتخاب خدمات",
+  2: "انتخاب تاریخ و ساعت",
+  3: "تأیید نوبت",
+};
 
 const stageNums: Record<Stage, string> = { 1: "۱", 2: "۲", 3: "۳" };
 
 /**
- * مرکز نوبت‌دهی: موبایل واقع‌گرایانه با ۳ مرحله رزرو آنلاین.
- * همهٔ متن‌ها و داده‌ها از پنل ادمین (کلیدهای phone_mockup.*) می‌آیند.
+ * مرکزpiece نوبت‌دهی: موبایل واقع‌گرایانه با ۳ مرحله رزرو آنلاین.
+ * در حالت کاهش حرکت، چرخش خودکار انجام نمی‌شود.
  */
-export default function PhoneBooking({ c }: { c: ContentMap }) {
+export default function PhoneBooking() {
   const [stage, setStage] = useState<Stage>(1);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
-
-  const enabled = bool(c, "phone_mockup.enabled", true);
-  const stageTitles = arr<StageTitle>(c, "phone_mockup.stage_titles");
-  const services = arr<Service>(c, "phone_mockup.services");
-  const slots = arr<Slot>(c, "phone_mockup.slots");
-  const confirmText = txt(c, "phone_mockup.confirm_button_text", "تأیید نوبت");
-
-  const titleFor = (s: Stage) => stageTitles[s - 1]?.title || "";
 
   useEffect(() => {
     const reduce =
@@ -44,8 +38,6 @@ export default function PhoneBooking({ c }: { c: ContentMap }) {
     setStage(s);
     if (timer.current) clearInterval(timer.current);
   };
-
-  if (!enabled) return null;
 
   return (
     <div className="relative flex flex-col items-center justify-center w-full">
@@ -68,7 +60,7 @@ export default function PhoneBooking({ c }: { c: ContentMap }) {
                 : "px-3 sm:px-4 py-1.5 rounded-full font-label text-label-sm text-mint/80 hover:text-mint transition-colors"
             }
           >
-            {stageNums[s]}. {titleFor(s)}
+            {stageNums[s]}. {stageTitles[s]}
           </button>
         ))}
       </div>
@@ -117,15 +109,15 @@ export default function PhoneBooking({ c }: { c: ContentMap }) {
               <span className="w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-sm tabular-nums">
                 {stageNums[stage]}
               </span>
-              <span className="font-label text-label-md text-on-surface">{titleFor(stage)}</span>
+              <span className="font-label text-label-md text-on-surface">{stageTitles[stage]}</span>
             </div>
             <div className="flex items-center gap-1">
               {[1, 2, 3].map((n) => (
                 <span
                   key={n}
                   className={
-                    "h-1.5 w-2 rounded-full origin-left transition-transform " +
-                    (n <= stage ? "bg-primary scale-x-[2.5]" : "bg-outline-variant")
+                    "h-1.5 rounded-full transition-all " +
+                    (n === stage ? "w-5 bg-primary" : "w-2 bg-outline-variant")
                   }
                 />
               ))}
@@ -139,43 +131,41 @@ export default function PhoneBooking({ c }: { c: ContentMap }) {
               (stage === 1 ? "flex" : "hidden")
             }
           >
-            <div className="flex flex-col gap-2.5">
-              {services.map((svc, i) => (
-                <div
-                  key={`${svc.title}-${i}`}
-                  className={
-                    "rounded-lg p-3.5 flex items-center justify-between gap-3 border " +
-                    (i === 0
-                      ? "bg-surface-container border-primary"
-                      : "bg-surface-container-low border-outline-variant")
-                  }
-                >
-                  <div className="flex items-center gap-2.5 min-w-0">
-                    {svc.icon && (
-                      <span
-                        className={
-                          "material-symbols-outlined shrink-0 " +
-                          (i === 0 ? "text-primary" : "text-on-surface-variant")
-                        }
-                        aria-hidden="true"
-                      >
-                        {svc.icon}
-                      </span>
-                    )}
-                    <span className="font-headline text-label-lg text-on-surface truncate">
-                      {svc.title}
-                    </span>
-                  </div>
-                  <div className="flex flex-col items-end gap-1 shrink-0">
-                    <span className="font-label text-label-md text-primary tabular-nums">{svc.price}</span>
-                    {i === 0 && (
-                      <span className="material-symbols-outlined text-primary text-headline-sm" aria-hidden="true">
-                        check_circle
-                      </span>
-                    )}
-                  </div>
+            <div className="flex flex-col gap-3">
+              <div className="rounded-lg bg-surface-container border-2 border-primary p-3.5 flex items-center justify-between gap-3">
+                <div className="flex flex-col gap-0.5">
+                  <span className="font-headline text-label-lg text-on-surface">رنگ و لایت تخصصی</span>
+                  <span className="font-body text-label-sm text-on-surface-variant tabular-nums">
+                    ۹۰ دقیقه • همراه با ویتامینه
+                  </span>
                 </div>
-              ))}
+                <div className="flex flex-col items-end gap-1">
+                  <span className="font-label text-label-md text-primary tabular-nums">۱,۸۵۰,۰۰۰ ت</span>
+                  <span className="material-symbols-outlined text-primary text-headline-sm" aria-hidden="true">
+                    check_circle
+                  </span>
+                </div>
+              </div>
+
+              <div className="rounded-lg bg-surface-container-low border border-outline-variant p-3.5 flex items-center justify-between gap-3">
+                <div className="flex flex-col gap-0.5">
+                  <span className="font-headline text-label-lg text-on-surface">کوتاهی و استایل ژورنالی</span>
+                  <span className="font-body text-label-sm text-on-surface-variant tabular-nums">
+                    ۴۵ دقیقه • براشینگ رایگان
+                  </span>
+                </div>
+                <span className="font-label text-label-md text-on-surface-variant tabular-nums">۶۸۰,۰۰۰ ت</span>
+              </div>
+
+              <div className="rounded-lg bg-surface-container-low border border-outline-variant p-3.5 flex items-center justify-between gap-3">
+                <div className="flex flex-col gap-0.5">
+                  <span className="font-headline text-label-lg text-on-surface">فیشال و پاکسازی پوست</span>
+                  <span className="font-body text-label-sm text-on-surface-variant tabular-nums">
+                    ۶۰ دقیقه • برند تخصصی
+                  </span>
+                </div>
+                <span className="font-label text-label-md text-on-surface-variant tabular-nums">۹۵۰,۰۰۰ ت</span>
+              </div>
             </div>
 
             <button
@@ -183,7 +173,7 @@ export default function PhoneBooking({ c }: { c: ContentMap }) {
               onClick={() => pick(2)}
               className="w-full rounded-full bg-primary text-on-primary py-3 font-label text-label-lg flex items-center justify-center gap-2 hover:bg-dark-green transition-colors"
             >
-              <span>{titleFor(2) || "ادامه"}</span>
+              <span>ادامه به انتخاب زمان</span>
               <span className="material-symbols-outlined text-label-lg" aria-hidden="true">
                 arrow_back
               </span>
@@ -243,19 +233,24 @@ export default function PhoneBooking({ c }: { c: ContentMap }) {
                   ساعت‌های آزاد
                 </span>
                 <div className="grid grid-cols-3 gap-2">
-                  {slots.map((slot, i) => (
-                    <span
-                      key={`${slot.time}-${i}`}
-                      className={
-                        "rounded-md py-2 text-center font-label text-label-md tabular-nums " +
-                        (i === 1
-                          ? "bg-primary text-on-primary"
-                          : "bg-surface-container-low border border-outline-variant text-on-surface-variant")
-                      }
-                    >
-                      {slot.time}
-                    </span>
-                  ))}
+                  <span className="rounded-md bg-surface-container-low border border-outline-variant py-2 text-center font-label text-label-md text-on-surface-variant tabular-nums">
+                    ۱۰:۳۰
+                  </span>
+                  <span className="rounded-md bg-primary text-on-primary py-2 text-center font-label text-label-md tabular-nums">
+                    ۱۱:۳۰
+                  </span>
+                  <span className="rounded-md bg-surface-container-low border border-outline-variant py-2 text-center font-label text-label-md text-on-surface tabular-nums">
+                    ۱۴:۱۵
+                  </span>
+                  <span className="rounded-md bg-surface-container-low border border-outline-variant py-2 text-center font-label text-label-md text-on-surface tabular-nums">
+                    ۱۶:۰۰
+                  </span>
+                  <span className="rounded-md bg-surface-container-low border border-outline-variant py-2 text-center font-label text-label-md text-on-surface tabular-nums">
+                    ۱۷:۳۰
+                  </span>
+                  <span className="rounded-md bg-surface-container-low border border-outline-variant py-2 text-center font-label text-label-md text-on-surface tabular-nums">
+                    ۱۹:۰۰
+                  </span>
                 </div>
               </div>
             </div>
@@ -265,7 +260,7 @@ export default function PhoneBooking({ c }: { c: ContentMap }) {
               onClick={() => pick(3)}
               className="w-full rounded-full bg-primary text-on-primary py-3 font-label text-label-lg flex items-center justify-center gap-2 hover:bg-dark-green transition-colors"
             >
-              <span>{confirmText}</span>
+              <span>تأیید و ثبت نوبت</span>
               <span className="material-symbols-outlined text-label-lg" aria-hidden="true">
                 check
               </span>
@@ -296,7 +291,7 @@ export default function PhoneBooking({ c }: { c: ContentMap }) {
             <div className="rounded-xl bg-surface-container border border-outline-variant p-4 flex flex-col gap-2.5">
               <div className="flex items-center justify-between gap-2">
                 <span className="font-body text-body-sm text-on-surface-variant">خدمت:</span>
-                <span className="font-label text-label-md text-on-surface">{services[0]?.title}</span>
+                <span className="font-label text-label-md text-on-surface">رنگ و لایت تخصصی</span>
               </div>
               <div className="flex items-center justify-between gap-2">
                 <span className="font-body text-body-sm text-on-surface-variant">متخصص:</span>
@@ -305,7 +300,7 @@ export default function PhoneBooking({ c }: { c: ContentMap }) {
               <div className="flex items-center justify-between gap-2">
                 <span className="font-body text-body-sm text-on-surface-variant">زمان مراجعه:</span>
                 <span className="font-label text-label-md text-primary tabular-nums">
-                  شنبه ۱۴ آذر • {slots[1]?.time || slots[0]?.time || ""}
+                  شنبه ۱۴ آذر • ۱۱:۳۰
                 </span>
               </div>
               <div className="flex items-center justify-between border-t border-outline-variant pt-2 mt-1 gap-2">

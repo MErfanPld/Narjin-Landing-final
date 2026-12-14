@@ -4,26 +4,17 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-export type NavLink = { label: string; link_url: string; is_visible?: boolean; open_in_new_tab?: boolean };
-
-export default function Navbar({
-  links,
-  ctaText,
-  ctaUrl,
-  brandName,
-  tagline,
-  logo,
-}: {
-  links: NavLink[];
-  ctaText: string;
-  ctaUrl: string;
-  brandName: string;
-  tagline: string;
-  logo: string;
-}) {
+export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const pathname = usePathname();
-  const navLinks = links.filter((l) => l.is_visible !== false && l.label && l.link_url);
+
+  const navLinks = [
+    { href: "/", label: "خانه" },
+    { href: "/features", label: "امکانات" },
+    { href: "/pricing", label: "تعرفه‌ها" },
+    { href: "/blog", label: "آموزش‌ها" },
+    { href: "/about", label: "درباره ما" },
+  ];
 
   useEffect(() => {
     if (isMenuOpen) {
@@ -45,16 +36,16 @@ export default function Navbar({
           className="flex items-center gap-3 shrink-0 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint"
         >
           <img
-            src={logo}
-            alt={`لوگوی ${brandName}`}
+            src="/images/logo-main.png"
+            alt="لوگوی نارژین"
             className="logo-white w-10 h-10 object-contain"
           />
           <span className="flex flex-col">
             <span className="font-headline text-headline-sm text-white leading-none">
-              {brandName}
+              نارژین
             </span>
             <span className="font-label text-label-sm text-accent">
-              {tagline}
+              پلتفرم مدیریت سالن و آرایشگاه
             </span>
           </span>
         </Link>
@@ -62,11 +53,11 @@ export default function Navbar({
         {/* Desktop nav */}
         <nav aria-label="منوی اصلی" className="hidden lg:flex items-center gap-6 xl:gap-8">
           {navLinks.map((link) => {
-            const active = pathname === link.link_url;
+            const active = pathname === link.href;
             return (
               <Link
-                key={`${link.link_url}-${link.label}`}
-                href={link.link_url}
+                key={link.href}
+                href={link.href}
                 aria-current={active ? "page" : undefined}
                 className={
                   active
@@ -86,10 +77,10 @@ export default function Navbar({
         {/* Actions */}
         <div className="flex items-center gap-2 sm:gap-3">
           <Link
-            href={ctaUrl}
+            href="/pricing"
             className="inline-flex items-center justify-center gap-2 rounded-full bg-mint text-on-mint px-4 sm:px-6 py-2.5 font-label text-label-md sm:text-label-lg transition-transform hover:-translate-y-0.5 hover:bg-soft-mint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint"
           >
-            {ctaText}
+            شروع رایگان
           </Link>
           <button
             type="button"
@@ -116,11 +107,11 @@ export default function Navbar({
       >
         <nav aria-label="منوی موبایل" className="flex flex-col gap-1.5 mb-5">
           {navLinks.map((link) => {
-            const active = pathname === link.link_url;
+            const active = pathname === link.href;
             return (
               <Link
-                key={`m-${link.link_url}-${link.label}`}
-                href={link.link_url}
+                key={link.href}
+                href={link.href}
                 aria-current={active ? "page" : undefined}
                 onClick={() => setIsMenuOpen(false)}
                 className={
@@ -135,11 +126,11 @@ export default function Navbar({
           })}
         </nav>
         <Link
-          href={ctaUrl}
+          href="/pricing"
           onClick={() => setIsMenuOpen(false)}
           className="inline-flex w-full items-center justify-center rounded-full bg-mint text-on-mint px-4 py-3 font-label text-label-md"
         >
-          {ctaText}
+          شروع رایگان
         </Link>
       </div>
     </header>

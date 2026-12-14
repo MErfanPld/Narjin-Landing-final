@@ -3,7 +3,6 @@
 import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import type { ArticleListItem } from "@/lib/articles";
-import { type ContentMap, num, txt } from "@/lib/content";
 
 type Article = ArticleListItem;
 type ViewState = "ready" | "loading" | "error" | "empty";
@@ -43,25 +42,13 @@ const stateButtons: { key: ViewState; label: string }[] = [
   { key: "empty", label: "حالت خالی" },
 ];
 
-export default function BlogList({
-  initialArticles,
-  c,
-}: {
-  initialArticles: Article[] | null;
-  c: ContentMap;
-}) {
-  const perPage = num(c, "labels.per_page", 6);
-  const loadStep = num(c, "labels.load_more_step", 3);
+export default function BlogList({ initialArticles }: { initialArticles: Article[] | null }) {
   const [articles, setArticles] = useState<Article[]>(initialArticles ?? []);
   const [isLoading, setIsLoading] = useState(initialArticles === null);
   const [error, setError] = useState<string | null>(null);
   const [previewState, setPreviewState] = useState<ViewState | null>(null);
-  const [visiblePosts, setVisiblePosts] = useState(perPage);
+  const [visiblePosts, setVisiblePosts] = useState(6);
   const [isLoadingMore, setIsLoadingMore] = useState(false);
-  const authorName = txt(c, "blog_post.author.name", "نارژین");
-  const authorInitial = txt(c, "labels.author_initial", "ن");
-  const readingSuffix = txt(c, "labels.reading_time_suffix", "دقیقه مطالعه");
-  const untitled = txt(c, "labels.untitled", "بدون عنوان");
 
   const load = useCallback(async () => {
     setIsLoading(true);
@@ -74,7 +61,7 @@ export default function BlogList({
       if (!Array.isArray(data)) throw new Error("bad shape");
       setArticles(data.filter((item: Article) => item.is_published !== false));
     } catch {
-      setError(txt(c, "labels.error_text"));
+      setError("دریافت فهرست مقالات با مشکل مواجه شد. لطفاً دوباره تلاش کنید.");
     } finally {
       setIsLoading(false);
     }
@@ -114,7 +101,7 @@ export default function BlogList({
   const loadMorePosts = () => {
     setIsLoadingMore(true);
     setTimeout(() => {
-      setVisiblePosts((prev) => Math.min(prev + loadStep, rest.length));
+      setVisiblePosts((prev) => Math.min(prev + 3, rest.length));
       setIsLoadingMore(false);
     }, 600);
   };
@@ -123,22 +110,21 @@ export default function BlogList({
     <main className="min-h-screen bg-surface text-on-surface font-body antialiased">
       {/* HERO */}
       <section className="relative overflow-hidden bg-deep-forest text-on-deep-forest pt-28 sm:pt-32 pb-14 sm:pb-20">
-        {txt(c, "hero.bg_image") && (
-          <img
-            src={txt(c, "hero.bg_image")}
-            alt=""
-            aria-hidden="true"
-            className="absolute inset-0 w-full h-full object-cover opacity-30 pointer-events-none"
-          />
-        )}
+        <img
+          src="/images/slider-1.avif"
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 w-full h-full object-cover opacity-30 pointer-events-none"
+        />
         <div className="absolute inset-0 bg-gradient-to-t from-deep-forest via-deep-forest/80 to-deep-forest/70 pointer-events-none" />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 flex flex-col gap-4">
-          <span className="font-label text-label-md text-mint">{txt(c, "hero.eyebrow")}</span>
+          <span className="font-label text-label-md text-mint">مجله تخصصی مدیران سالن‌ها و آرایشگاه‌های زیبایی</span>
           <h1 className="mt-1 font-display text-[32px] leading-[44px] sm:text-display-lg text-on-deep-forest">
-            {txt(c, "hero.title")}
+            آموزش‌ها
           </h1>
           <p className="font-body text-body-lg text-mint/90 max-w-2xl leading-8">
-            {txt(c, "hero.subtitle")}
+            راهکارهای عملی برای افزایش فروش، مدیریت حرفه‌ای پرسنل، کاهش کنسلی نوبت‌ها و ساخت یک برند
+            ماندگار در صنعت زیبایی.
           </p>
         </div>
       </section>
@@ -164,24 +150,24 @@ export default function BlogList({
               <div className="lg:col-span-5 flex flex-col gap-4 min-w-0">
                 <div className="flex flex-wrap items-center gap-3">
                   <span className="rounded-full bg-primary text-on-primary px-3 py-1 font-label text-label-sm">
-                    {txt(c, "labels.featured")}
+                    مقاله ویژه
                   </span>
                   <span className="font-body text-body-sm text-on-surface-variant tabular-nums">
                     {formatDate(featured.created_at)}
                   </span>
                 </div>
                 <h2 className="font-display text-headline-md sm:text-headline-lg text-on-surface group-hover:text-primary transition-colors">
-                  {featured.title || untitled}
+                  {featured.title || "بدون عنوان"}
                 </h2>
                 <p className="font-body text-body-md text-on-surface-variant leading-7">
                   {excerpt(featured.meta_description || featured.content || "", 140)}
                 </p>
                 <div className="flex items-center gap-3 pt-1">
                   <span className="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center font-headline text-label-md shrink-0">
-                    {authorInitial}
+                    ن
                   </span>
                   <span className="font-label text-label-md text-on-surface">
-                    {authorName} • {readingTime(featured.content)} {readingSuffix}
+                    نارژین • {readingTime(featured.content)} دقیقه مطالعه
                   </span>
                 </div>
               </div>
@@ -194,9 +180,7 @@ export default function BlogList({
       <section className="bg-soft-mint text-on-soft-mint py-14 sm:py-20 border-t border-outline-variant">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="flex flex-wrap items-center justify-between gap-4 mb-8 sm:mb-10">
-            <h2 className="font-headline text-headline-lg text-on-surface">
-              {txt(c, "labels.latest_title")}
-            </h2>
+            <h2 className="font-headline text-headline-lg text-on-surface">تازه‌ترین مقاله‌ها</h2>
           </div>
 
           {view === "loading" && (
@@ -224,17 +208,17 @@ export default function BlogList({
                 cloud_off
               </span>
               <h3 className="font-headline text-headline-md text-on-surface">
-                {txt(c, "labels.error_title")}
+                امکان بارگذاری مقاله‌ها وجود ندارد
               </h3>
               <p className="font-body text-body-md text-on-surface-variant">
-                {error || txt(c, "labels.error_text")}
+                {error || "لطفاً چند لحظه دیگر مجدداً تلاش کنید."}
               </p>
               <button
                 type="button"
                 onClick={() => void load()}
                 className="mt-2 inline-flex items-center gap-2 rounded-full bg-primary text-on-primary px-6 py-2.5 font-label text-label-lg hover:bg-dark-green transition-colors cursor-pointer"
               >
-                {txt(c, "labels.retry")}
+                تلاش مجدد
               </button>
             </div>
           )}
@@ -245,10 +229,10 @@ export default function BlogList({
                 article
               </span>
               <h3 className="font-headline text-headline-md text-on-surface">
-                {txt(c, "labels.empty_title")}
+                مقاله‌ای با این مشخصات یافت نشد
               </h3>
               <p className="font-body text-body-md text-on-surface-variant">
-                {txt(c, "labels.empty_text")}
+                به زودی آموزش‌های جدید منتشر خواهد شد.
               </p>
             </div>
           )}
@@ -288,7 +272,7 @@ export default function BlogList({
                             {formatDate(post.created_at)}
                           </span>
                           <h3 className="font-headline text-headline-sm text-on-surface group-hover:text-primary transition-colors">
-                            {post.title || untitled}
+                            {post.title || "بدون عنوان"}
                           </h3>
                           <p className="font-body text-body-sm text-on-surface-variant leading-6">
                             {excerpt(post.meta_description || post.content || "", 110)}
@@ -298,14 +282,14 @@ export default function BlogList({
                       <div className="px-5 sm:px-6 pb-5 sm:pb-6 pt-3 border-t border-outline-variant flex items-center justify-between gap-2">
                         <div className="flex items-center gap-2 min-w-0">
                           <span className="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-headline text-label-sm shrink-0">
-                            {authorInitial}
+                            ن
                           </span>
                           <span className="font-label text-label-sm text-on-surface-variant truncate">
-                            {authorName}
+                            نارژین
                           </span>
                         </div>
                         <span className="font-label text-label-sm text-on-surface-variant tabular-nums shrink-0">
-                          {readingTime(post.content)} {readingSuffix}
+                          {readingTime(post.content)} دقیقه
                         </span>
                       </div>
                     </Link>
@@ -321,11 +305,7 @@ export default function BlogList({
                     disabled={isLoadingMore}
                     className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-warm-ivory px-7 py-3 font-label text-label-lg text-primary transition-colors hover:bg-surface-container disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                   >
-                    <span>
-                      {isLoadingMore
-                        ? txt(c, "labels.loading_more")
-                        : txt(c, "labels.load_more")}
-                    </span>
+                    <span>{isLoadingMore ? "در حال بارگذاری..." : "مشاهده مطالب بیشتر"}</span>
                     <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
                       expand_more
                     </span>

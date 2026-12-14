@@ -2,24 +2,23 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { type ContentMap, txt } from "@/lib/content";
+import type { SiteContent } from "@/lib/site";
 
-export default function ProductVideo({ c }: { c: ContentMap }) {
+type HeroVideo = { video: string | null; poster: string | null };
+
+export default function ProductVideo({ site }: { site: SiteContent }) {
   const [open, setOpen] = useState(false);
+  const [heroVideo, setHeroVideo] = useState<HeroVideo>({ video: null, poster: null });
+  const st = site.settings;
 
-  const eyebrow = txt(c, "video.eyebrow");
-  const title = txt(c, "video.title");
-  const ctaText = txt(c, "video.cta_text");
-  const ctaUrl = txt(c, "video.cta_url", "/#contact");
-  const cover = txt(c, "video.cover_image");
-  const posterAlt = txt(c, "video.poster_alt");
-  const videoSrc = txt(c, "video.video_src");
-  const embedUrl = txt(c, "video.embed_url");
-  const badge = txt(c, "video.badge");
-  const cardTitle = txt(c, "video.card_title");
-  const duration = txt(c, "video.duration_label");
-  const modalTitle = txt(c, "video.modal_title", title);
-  const playAria = txt(c, "video.play_aria", "پخش ویدیوی معرفی");
+  useEffect(() => {
+    fetch("/api/hero-video")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (d && (d.video || d.poster)) setHeroVideo({ video: d.video ?? null, poster: d.poster ?? null });
+      })
+      .catch(() => {});
+  }, []);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -45,38 +44,34 @@ export default function ProductVideo({ c }: { c: ContentMap }) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-6 mb-8 sm:mb-12">
           <div className="max-w-2xl flex flex-col gap-3">
-            {eyebrow && <span className="font-label text-label-md text-primary">{eyebrow}</span>}
+            <span className="font-label text-label-md text-primary">تجربه واقعی در ۲ دقیقه</span>
             <h2 className="font-display text-[26px] leading-[1.55] sm:text-display-md text-on-surface text-balance">
-              {title}
+              {st.video_title || "ببینید نارژین چگونه روز کاری سالن و آرایشگاه شما را متحول می‌کند"}
             </h2>
           </div>
-          {ctaText && (
-            <Link
-              href={ctaUrl}
-              className="inline-flex items-center gap-2 rounded-full bg-primary text-on-primary px-5 sm:px-6 py-3 font-label text-label-lg self-start lg:self-auto hover:bg-dark-green transition-colors"
-            >
-              <span>{ctaText}</span>
-              <span className="material-symbols-outlined text-headline-sm" aria-hidden="true">
-                arrow_back
-              </span>
-            </Link>
-          )}
+          <Link
+            href="/#contact"
+            className="inline-flex items-center gap-2 rounded-full bg-primary text-on-primary px-5 sm:px-6 py-3 font-label text-label-lg self-start lg:self-auto hover:bg-dark-green transition-colors"
+          >
+            <span>درخواست دموی اختصاصی</span>
+            <span className="material-symbols-outlined text-headline-sm" aria-hidden="true">
+              arrow_back
+            </span>
+          </Link>
         </div>
 
         <div className="relative rounded-[32px] overflow-hidden border border-outline-variant shadow-2xl aspect-video bg-deep-forest group">
-          {cover && (
-            <img
-              src={cover}
-              alt={posterAlt}
-              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-            />
-          )}
+          <img
+            src="/images/slider-2.jpg"
+            alt="نمای سالن زیبایی و آرایشگاه مدرن با مدیریت دیجیتال نارژین"
+            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
           <div className="absolute inset-0 bg-gradient-to-t from-deep-forest/90 via-deep-forest/40 to-deep-forest/20" />
 
           <button
             type="button"
             onClick={() => setOpen(true)}
-            aria-label={playAria}
+            aria-label="پخش ویدیوی معرفی نارژین"
             className="absolute inset-0 m-auto w-16 h-16 sm:w-24 sm:h-24 rounded-full bg-mint text-on-mint flex items-center justify-center shadow-2xl transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-mint"
           >
             <span className="material-symbols-outlined text-[36px] sm:text-display-md" aria-hidden="true">
@@ -86,20 +81,14 @@ export default function ProductVideo({ c }: { c: ContentMap }) {
 
           <div className="absolute bottom-0 inset-x-0 p-4 sm:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4 text-on-deep-forest">
             <div>
-              {badge && (
-                <span className="inline-block rounded-full bg-dark-green/90 border border-accent/40 px-3 py-1 font-label text-label-sm text-mint mb-2">
-                  {badge}
-                </span>
-              )}
-              {cardTitle && (
-                <h3 className="font-headline text-headline-sm sm:text-headline-md text-on-deep-forest">
-                  {cardTitle}
-                </h3>
-              )}
+              <span className="inline-block rounded-full bg-dark-green/90 border border-accent/40 px-3 py-1 font-label text-label-sm text-mint mb-2">
+                ویدیوی معرفی پلتفرم
+              </span>
+              <h3 className="font-headline text-headline-sm sm:text-headline-md text-on-deep-forest">
+                از ثبت نوبت تا تسویه حساب و گزارش ماهانه
+              </h3>
             </div>
-            {duration && (
-              <span className="font-mono text-mono-md text-mint tabular-nums">{duration}</span>
-            )}
+            <span className="font-mono text-mono-md text-mint tabular-nums">۰۲:۱۵ دقیقه</span>
           </div>
         </div>
       </div>
@@ -109,7 +98,7 @@ export default function ProductVideo({ c }: { c: ContentMap }) {
           className="fixed inset-0 z-[60] bg-deep-forest/90 flex items-center justify-center p-4 sm:p-6"
           role="dialog"
           aria-modal="true"
-          aria-label={modalTitle}
+          aria-label="ویدیوی معرفی نارژین"
           onClick={() => setOpen(false)}
         >
           <div
@@ -117,7 +106,9 @@ export default function ProductVideo({ c }: { c: ContentMap }) {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between gap-3">
-              <h3 className="font-headline text-headline-sm text-mint">{modalTitle}</h3>
+              <h3 className="font-headline text-headline-sm text-mint">
+                معرفی پلتفرم مدیریت سالن و آرایشگاه نارژین
+              </h3>
               <button
                 type="button"
                 onClick={() => setOpen(false)}
@@ -130,23 +121,14 @@ export default function ProductVideo({ c }: { c: ContentMap }) {
               </button>
             </div>
             <div className="aspect-video rounded-xl overflow-hidden bg-deep-forest">
-              {videoSrc ? (
-                <video
-                  src={videoSrc}
-                  poster={cover || undefined}
-                  controls
-                  autoPlay
-                  playsInline
-                  className="w-full h-full object-cover"
-                />
-              ) : embedUrl ? (
-                <iframe
-                  src={embedUrl}
-                  title={modalTitle}
-                  allowFullScreen
-                  className="w-full h-full border-0"
-                />
-              ) : null}
+              <video
+                src={heroVideo.video || "/video/narjin-introduce.mp4"}
+                poster={heroVideo.poster || "/images/slider-2.jpg"}
+                controls
+                autoPlay
+                playsInline
+                className="w-full h-full object-cover"
+              />
             </div>
           </div>
         </div>

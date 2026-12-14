@@ -12,31 +12,18 @@ import {
   orderPlansForDisplay,
   planGridClass,
 } from "@/lib/api";
-import { type ContentMap, arr, txt } from "@/lib/content";
 
 type ViewState = "ready" | "loading" | "error" | "empty";
 
 export default function PricingClient({
-  c,
+  trialText,
   initialPlans,
+  faqs,
 }: {
-  c: ContentMap;
+  trialText: string;
   initialPlans: Plan[] | null;
+  faqs: { question: string; answer: string }[];
 }) {
-  const faqs = arr<{ question: string; answer: string; is_visible?: boolean }>(c, "faq.items").filter(
-    (f) => f.is_visible !== false,
-  );
-  const trialText = txt(c, "trial_text");
-  const trialLinkText = txt(c, "trial_link_text");
-  const trialLinkUrl = txt(c, "trial_link_url", "/features");
-  const priceFree = txt(c, "price_free", "رایگان");
-  const currency = txt(c, "currency", "تومان");
-  const featuredBadge = txt(c, "featured_badge", "پیشنهاد ویژه");
-  const planCtaUrl = txt(c, "plan_cta_url", "https://panel.narjin.ir");
-  const salesKeywords = txt(c, "plan_cta_sales_keywords", "سازمان, enterprise, business, چندشعبه")
-    .split(",")
-    .map((s) => s.trim())
-    .filter(Boolean);
   const [plans, setPlans] = useState<Plan[]>(initialPlans ?? []);
   const [fetching, setFetching] = useState(initialPlans === null);
   const [fetchError, setFetchError] = useState<string | null>(null);
@@ -84,13 +71,12 @@ export default function PricingClient({
   const ctaFor = (plan: Plan) => {
     const title = plan.title || "";
     if (!plan.price || plan.price <= 0) {
-      return { href: planCtaUrl, external: true, label: txt(c, "plan_cta_free", "رایگان شروع کنید") };
+      return { href: "https://panel.narjin.ir", external: true, label: "رایگان شروع کنید" };
     }
-    const isSales = salesKeywords.some((k) => title.toLowerCase().includes(k.toLowerCase()));
-    if (isSales) {
-      return { href: "/#contact", external: false, label: txt(c, "plan_cta_sales", "تماس با فروش") };
+    if (/سازمان|enterprise|business|چندشعبه/i.test(title)) {
+      return { href: "/#contact", external: false, label: "تماس با فروش" };
     }
-    return { href: planCtaUrl, external: true, label: txt(c, "plan_cta_paid", "شروع این پلن") };
+    return { href: "https://panel.narjin.ir", external: true, label: "شروع این پلن" };
   };
 
   return (
@@ -100,13 +86,14 @@ export default function PricingClient({
         <div className="absolute inset-0 bg-grain opacity-70 pointer-events-none" />
         <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center flex flex-col items-center gap-5 sm:gap-6">
           <span className="rounded-full bg-dark-green border border-accent/40 px-4 py-1.5 font-label text-label-sm sm:text-label-md text-mint">
-            {txt(c, "hero.badge")}
+            شفاف، بدون هزینه پنهان
           </span>
           <h1 className="mt-1 sm:mt-2 font-display text-[32px] leading-[44px] sm:text-display-lg text-on-deep-forest">
-            {txt(c, "hero.title")}
+            تعرفه‌های نارژین
           </h1>
           <p className="mt-1 font-body text-body-md sm:text-body-lg text-mint/90 max-w-2xl">
-            {txt(c, "hero.subtitle")}
+            متناسب با اندازه سالن زیبایی و آرایشگاه خود انتخاب کنید. هر زمان که سالن و آرایشگاه شما رشد کرد، می‌توانید پلن
+            خود را به سادگی ارتقا دهید.
           </p>
 
           {trialText && (
@@ -120,10 +107,10 @@ export default function PricingClient({
                 </span>
               </div>
               <Link
-                href={trialLinkUrl}
+                href="/features"
                 className="font-label text-label-md text-mint underline hover:text-soft-mint shrink-0"
               >
-                {trialLinkText}
+                مشاهده تمام امکانات
               </Link>
             </div>
           )}
@@ -133,11 +120,6 @@ export default function PricingClient({
       {/* PLANS */}
       <section id="plans-grid" className="bg-warm-ivory text-on-warm-ivory py-16 sm:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          {txt(c, "plans_section_title") && (
-            <h2 className="font-display text-[26px] leading-[1.55] sm:text-display-md text-on-surface text-center mb-8 sm:mb-10">
-              {txt(c, "plans_section_title")}
-            </h2>
-          )}
 
           {view === "loading" && (
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -155,16 +137,16 @@ export default function PricingClient({
               <span className="material-symbols-outlined text-display-md" aria-hidden="true">
                 error_outline
               </span>
-              <h2 className="font-headline text-headline-md">{txt(c, "states.error_title")}</h2>
+              <h2 className="font-headline text-headline-md">خطا در دریافت لیست تعرفه‌ها</h2>
               <p className="font-body text-body-md">
-                {fetchError || txt(c, "states.error_text")}
+                {fetchError || "لطفاً اتصال اینترنت خود را بررسی کرده و دوباره تلاش کنید."}
               </p>
               <button
                 type="button"
                 onClick={() => window.location.reload()}
                 className="rounded-full bg-primary text-on-primary px-6 py-2.5 font-label text-label-md"
               >
-                {txt(c, "states.retry_text")}
+                تلاش مجدد
               </button>
             </div>
           )}
@@ -175,16 +157,16 @@ export default function PricingClient({
                 inventory_2
               </span>
               <h2 className="font-headline text-headline-md text-on-surface">
-                {txt(c, "states.empty_title")}
+                در حال حاضر پلنی برای نمایش وجود ندارد
               </h2>
               <p className="font-body text-body-md text-on-surface-variant">
-                {txt(c, "states.empty_text")}
+                برای دریافت تعرفه‌های به‌روز با تیم فروش نارژین تماس بگیرید.
               </p>
               <Link
-                href={txt(c, "states.empty_cta_url", "/#contact")}
+                href="/#contact"
                 className="rounded-full bg-primary text-on-primary px-6 py-2.5 font-label text-label-md"
               >
-                {txt(c, "states.empty_cta_text")}
+                تماس با تیم فروش
               </Link>
             </div>
           )}
@@ -201,8 +183,8 @@ export default function PricingClient({
                 const missing = globalFeatures.find((f) => !shownIds.has(f.id));
                 const period =
                   plan.price > 0
-                    ? `${currency} / ${durationLabel(plan.duration_days) || txt(c, "period_month", "ماه")}`
-                    : `/${txt(c, "period_trial", "۱۴ روز")}`;
+                    ? `/ ${durationLabel(plan.duration_days) || "ماه"}`
+                    : "/ ۱۴ روز";
 
                 return (
                   <article
@@ -225,9 +207,9 @@ export default function PricingClient({
                         >
                           {plan.title}
                         </h2>
-                        {featured && featuredBadge && (
+                        {featured && (
                           <span className="rounded-full bg-mint text-on-mint px-3 py-1 font-label text-label-sm shrink-0">
-                            {featuredBadge}
+                            پیشنهاد ویژه
                           </span>
                         )}
                       </div>
@@ -238,7 +220,7 @@ export default function PricingClient({
                             (featured ? "text-mint" : "text-primary")
                           }
                         >
-                          {plan.price > 0 ? plan.price.toLocaleString("fa-IR") : priceFree}
+                          {plan.price > 0 ? plan.price.toLocaleString("fa-IR") : "رایگان"}
                         </span>
                         <span
                           className={
@@ -327,7 +309,7 @@ export default function PricingClient({
       <section id="pricing-faq" className="bg-soft-mint text-on-soft-mint py-16 sm:py-24">
         <div className="max-w-4xl mx-auto px-4 sm:px-6">
           <h2 className="font-display text-[28px] leading-[38px] sm:text-display-md text-on-surface text-center mb-8 sm:mb-12">
-            {txt(c, "faq.title")}
+            پرسش‌های متداول تعرفه‌ها
           </h2>
           <div className="flex flex-col gap-3">
             {faqs.map((f, i) => (
@@ -359,20 +341,20 @@ export default function PricingClient({
       <section className="bg-deep-forest text-on-deep-forest py-16 sm:py-20 text-center">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 flex flex-col items-center gap-5 sm:gap-6">
           <h2 className="font-display text-[28px] leading-[38px] sm:text-display-md text-on-deep-forest text-balance">
-            {txt(c, "cta.title")}
+            هنوز مطمئن نیستید کدام پلن مناسب شماست؟
           </h2>
           <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
             <Link
-              href={txt(c, "cta.primary_url", "/features")}
+              href="/features"
               className="rounded-full bg-mint text-on-mint px-6 sm:px-7 py-3.5 font-label text-label-lg hover:bg-soft-mint transition-colors"
             >
-              {txt(c, "cta.primary_text")}
+              مقایسه کامل امکانات
             </Link>
             <Link
-              href={txt(c, "cta.secondary_url", "/#contact")}
+              href="/#contact"
               className="rounded-full border border-accent text-mint px-6 sm:px-7 py-3.5 font-label text-label-lg hover:bg-dark-green transition-colors"
             >
-              {txt(c, "cta.secondary_text")}
+              مشاوره رایگان با فروش
             </Link>
           </div>
         </div>
