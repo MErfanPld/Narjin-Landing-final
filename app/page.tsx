@@ -8,7 +8,6 @@ import PricingTeaser from "./components/home/pricing-teaser";
 import TrialBanner from "./components/home/trial-banner";
 import Faq from "./components/home/faq";
 import ContactForm from "./components/home/contact-form";
-<<<<<<< HEAD
 import { getSite } from "@/lib/site";
 import { JsonLd, SITE_URL, faqPage } from "@/lib/jsonld";
 
@@ -52,31 +51,6 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function Home() {
   const site = await getSite();
-=======
-import { getPage, arr, seoFor } from "@/lib/content";
-import { JsonLd, SITE_URL, faqPage } from "@/lib/jsonld";
-import { metadataFrom } from "@/lib/seo-meta";
-
-// محتوا از API v2 می‌آید و هر ۱۰ ثانیه تازه می‌شود تا تغییرات پنل سریع دیده شود.
-export const revalidate = 10;
-
-export async function generateMetadata(): Promise<Metadata> {
-  const seo = await getPage("seo");
-  return metadataFrom(seoFor(seo, "home"));
-}
-
-export default async function Home() {
-  const [home, global, seo] = await Promise.all([
-    getPage("home"),
-    getPage("global"),
-    getPage("seo"),
-  ]);
-  const c = { ...global, ...home };
-  const faqs = arr<{ question: string; answer: string; is_visible?: boolean }>(home, "faq.items").filter(
-    (f) => f.is_visible !== false,
-  );
-
->>>>>>> origin/main
   return (
     <main>
       <JsonLd
@@ -89,7 +63,6 @@ export default async function Home() {
             applicationCategory: "BusinessApplication",
             operatingSystem: "Web",
             inLanguage: "fa-IR",
-<<<<<<< HEAD
             description: site.settings.meta_description,
             publisher: { "@id": `${SITE_URL}/#organization` },
           },
@@ -105,23 +78,6 @@ export default async function Home() {
       <TrialBanner settings={site.settings} />
       <Faq site={site} />
       <ContactForm site={site} />
-=======
-            description: seoFor(seo, "home").description,
-            publisher: { "@id": `${SITE_URL}/#organization` },
-          },
-          ...(faqs.length ? [faqPage(faqs)] : []),
-        ]}
-      />
-      <Hero c={c} />
-      <ProductVideo c={c} />
-      <Features c={c} />
-      <Comparison c={c} />
-      <Testimonials c={c} />
-      <PricingTeaser c={c} />
-      <TrialBanner c={c} />
-      <Faq c={c} />
-      <ContactForm c={c} />
->>>>>>> origin/main
     </main>
   );
 }
