@@ -551,3 +551,222 @@ button {
   --text-headline-md: 22px;
   --text-headline-md--line-height: 32px;
 }
+
+/* =====================================================
+   NARJIN ARTICLE TYPOGRAPHY
+   Scoped only to rendered blog article content
+===================================================== */
+
+.narjin-article-content {
+  direction: rtl;
+  text-align: right;
+  width: 100%;
+  min-width: 0;
+  color: #303b35;
+  font-size: 17px;
+  line-height: 2.15;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+.narjin-article-content > * {
+  max-width: 100%;
+}
+
+.narjin-article-content p {
+  margin: 0 0 22px;
+  line-height: 2.15;
+}
+
+.narjin-article-content p:last-child {
+  margin-bottom: 0;
+}
+
+.narjin-article-content h2 {
+  color: #003d2d;
+  font-size: 25px;
+  font-weight: 800;
+  line-height: 1.8;
+  margin: 52px 0 22px;
+  letter-spacing: -0.35px;
+  scroll-margin-top: 110px;
+}
+
+.narjin-article-content h2:first-child {
+  margin-top: 0;
+}
+
+.narjin-article-content h3 {
+  color: #07533e;
+  font-size: 20px;
+  font-weight: 750;
+  line-height: 1.9;
+  margin: 34px 0 15px;
+  scroll-margin-top: 110px;
+}
+
+.narjin-article-content h2 + h3 {
+  margin-top: 18px;
+}
+
+.narjin-article-content ul,
+.narjin-article-content ol {
+  margin: 12px 0 26px;
+  padding-right: 28px;
+  padding-left: 0;
+}
+
+.narjin-article-content ul {
+  list-style-type: disc;
+}
+
+.narjin-article-content ol {
+  list-style-type: decimal;
+}
+
+.narjin-article-content li {
+  padding-right: 4px;
+  margin-bottom: 12px;
+  line-height: 2.05;
+}
+
+.narjin-article-content li:last-child {
+  margin-bottom: 0;
+}
+
+.narjin-article-content li p {
+  margin-bottom: 8px;
+}
+
+.narjin-article-content a {
+  color: #006447;
+  font-weight: 650;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(0, 100, 71, 0.3);
+  transition: color 180ms ease, border-color 180ms ease;
+}
+
+.narjin-article-content a:hover {
+  color: #003d2d;
+  border-bottom-color: #003d2d;
+}
+
+.narjin-article-content strong,
+.narjin-article-content b {
+  color: #183d2e;
+  font-weight: 750;
+}
+
+.narjin-article-content blockquote {
+  margin: 30px 0;
+  padding: 20px 24px;
+  border-right: 4px solid #087653;
+  border-radius: 12px 0 0 12px;
+  background: #f0f6f2;
+  color: #355347;
+  line-height: 2;
+}
+
+.narjin-article-content blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.narjin-article-content hr {
+  border: 0;
+  border-top: 1px solid #e1e9e3;
+  margin: 38px 0;
+}
+
+.narjin-article-content img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 30px auto;
+  border-radius: 16px;
+}
+
+.narjin-article-content figure {
+  margin: 30px 0;
+}
+
+.narjin-article-content figcaption {
+  margin-top: 10px;
+  color: #68776e;
+  font-size: 14px;
+  text-align: center;
+}
+
+.narjin-article-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 28px 0;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.narjin-article-content th,
+.narjin-article-content td {
+  border: 1px solid #dfe8e1;
+  padding: 12px 14px;
+  text-align: right;
+}
+
+.narjin-article-content th {
+  background: #edf5ef;
+  color: #003d2d;
+  font-weight: 750;
+}
+
+.narjin-article-content tr:nth-child(even) td {
+  background: #f8faf8;
+}
+
+@media (max-width: 767px) {
+  .narjin-article-content {
+    font-size: 16px;
+    line-height: 2.1;
+  }
+
+  .narjin-article-content p {
+    margin-bottom: 19px;
+    line-height: 2.1;
+  }
+
+  .narjin-article-content h2 {
+    font-size: 21px;
+    line-height: 1.85;
+    margin: 40px 0 17px;
+  }
+
+  .narjin-article-content h3 {
+    font-size: 18px;
+    line-height: 1.9;
+    margin: 28px 0 12px;
+  }
+
+  .narjin-article-content ul,
+  .narjin-article-content ol {
+    padding-right: 23px;
+    margin-bottom: 22px;
+  }
+
+  .narjin-article-content li {
+    margin-bottom: 10px;
+  }
+
+  .narjin-article-content blockquote {
+    padding: 16px 18px;
+    margin: 24px 0;
+  }
+
+  .narjin-article-content table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .narjin-article-content img {
+    margin: 24px auto;
+    border-radius: 12px;
+  }
+}
