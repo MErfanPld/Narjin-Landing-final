@@ -1,13 +1,15 @@
+import { editor, type Copy } from "@/lib/editor";
 import type { SiteContent } from "@/lib/site";
 
 const faDigits = ["۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹", "۱۰"];
 
-export default function Faq({ site }: { site: SiteContent }) {
+export default function Faq({ copy, site }: { copy: Copy; site: SiteContent }) {
+  const { text } = editor(copy);
   return (
     <section id="faq" className="bg-off-white text-on-off-white py-16 sm:py-24">
       <div className="max-w-4xl mx-auto px-4 sm:px-6">
         <div className="text-center mb-8 sm:mb-12 flex flex-col items-center gap-3 sm:gap-4">
-          <span className="font-label text-label-md text-primary">پاسخ به پرسش‌های شما</span>
+          <span className="font-label text-label-md text-primary">{text("faq.caption", "پاسخ به پرسش‌های شما")}</span>
           <h2 className="font-display text-[26px] leading-[1.55] sm:text-display-md text-on-surface text-balance">
             {site.settings.faq_title || "سوالات متداول"}
           </h2>

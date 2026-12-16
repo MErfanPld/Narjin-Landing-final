@@ -1,9 +1,12 @@
 "use client";
+import PageImage from "@/app/components/PageImage";
+import { editor, type Copy } from "@/lib/editor";
 
 import { useState } from "react";
 import type { SiteContent } from "@/lib/site";
 
-export default function Testimonials({ site }: { site: SiteContent }) {
+export default function Testimonials({ copy, site }: { copy: Copy; site: SiteContent }) {
+  const { text, link } = editor(copy);
   const [active, setActive] = useState(0);
   const list = site.testimonials.length ? site.testimonials : [];
   const total = list.length;
@@ -14,12 +17,9 @@ export default function Testimonials({ site }: { site: SiteContent }) {
   };
 
   return (
-    <section
-      id="testimonials"
-      className="relative overflow-hidden bg-charcoal text-on-charcoal py-16 sm:py-24"
-    >
-      <img
-        src="/images/slider-3.jpg"
+    <section id="testimonials" className="relative overflow-hidden bg-charcoal text-on-charcoal py-16 sm:py-24">
+      <PageImage
+        src={link("testimonials.src", "/images/slider-3.jpg")}
         alt=""
         aria-hidden="true"
         className="absolute inset-0 w-full h-full object-cover opacity-25 pointer-events-none"
@@ -29,7 +29,9 @@ export default function Testimonials({ site }: { site: SiteContent }) {
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 sm:gap-6 mb-8 sm:mb-12">
           <div className="flex flex-col gap-3 sm:gap-4">
-            <span className="font-label text-label-md text-accent">تجربه مدیران سالن‌ها و آرایشگاه‌های زیبایی</span>
+            <span className="font-label text-label-md text-accent">
+              {text("testimonials.caption", "تجربه مدیران سالن‌ها و آرایشگاه‌های زیبایی")}
+            </span>
             <h2 className="font-display text-[26px] leading-[1.55] sm:text-display-md text-on-deep-forest text-balance">
               {site.settings.testimonials_title || "صدای سالن‌داران و آرایشگاه‌داران همراه نارژین"}
             </h2>
@@ -39,7 +41,7 @@ export default function Testimonials({ site }: { site: SiteContent }) {
             <button
               type="button"
               onClick={() => move(-1)}
-              aria-label="نظر قبلی"
+              aria-label={text("testimonials.aria_label", "نظر قبلی")}
               className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-dark-green border border-accent/40 text-mint hover:bg-primary transition-colors"
             >
               <span className="material-symbols-outlined text-headline-sm" aria-hidden="true">
@@ -49,7 +51,7 @@ export default function Testimonials({ site }: { site: SiteContent }) {
             <button
               type="button"
               onClick={() => move(1)}
-              aria-label="نظر بعدی"
+              aria-label={text("testimonials.aria_label2", "نظر بعدی")}
               className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-mint text-on-mint hover:bg-soft-mint transition-colors"
             >
               <span className="material-symbols-outlined text-headline-sm" aria-hidden="true">
@@ -73,12 +75,11 @@ export default function Testimonials({ site }: { site: SiteContent }) {
                     : "bg-deep-forest/90 border border-accent/25")
                 }
               >
-                <p className="font-body text-body-sm sm:text-body-md text-on-deep-forest leading-relaxed">
-                  «{t.text}»
-                </p>
+                <p className="font-body text-body-sm sm:text-body-md text-on-deep-forest leading-relaxed">«{t.text}»</p>
                 <div className="flex items-center gap-3 border-t border-accent/20 pt-4">
                   {t.avatar ? (
-                    <img
+                    <PageImage
+                      logo
                       src={t.avatar}
                       alt={t.name}
                       className="w-11 h-11 rounded-full object-cover border border-mint/40"
@@ -108,8 +109,8 @@ export default function Testimonials({ site }: { site: SiteContent }) {
                 aria-current={i === active}
                 onClick={() => setActive(i)}
                 className={
-                  "h-2 rounded-full transition-all " +
-                  (i === active ? "w-6 bg-mint" : "w-2 bg-accent/40")
+                  "h-8 w-8 grid place-items-center rounded-full after:rounded-full after:h-2 after:transition-all " +
+                  (i === active ? "after:w-6 after:bg-mint" : "after:w-2 after:bg-accent/40")
                 }
               />
             ))}

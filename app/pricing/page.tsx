@@ -1,19 +1,19 @@
-import { getSite } from "@/lib/site";
+import { getSite, pageCopy } from "@/lib/pages";
+import { questions, editor } from "@/lib/editor";
 import { getPlans } from "@/lib/plans";
 import PricingClient from "./pricing-client";
 import { JsonLd, faqPage } from "@/lib/jsonld";
 import { pricingFaqs } from "./faqs";
 
-// متن هشدار دورهٔ آزمایشی و پلن‌ها از API می‌آیند و هر ۶۰ ثانیه تازه می‌شوند
-export const revalidate = 60;
-
 export default async function PricingPage() {
-  const [{ settings }, plans] = await Promise.all([getSite(), getPlans()]);
-  const faqs = pricingFaqs(settings.pricing_trial_text);
+  const [{ settings }, plans, copy] = await Promise.all([getSite(), getPlans(), pageCopy("pricing")]);
+  const { text, show } = editor(copy);
+  const trial = text("trial_text", settings.pricing_trial_text);
+  const faqs = show("faq") ? questions(copy, pricingFaqs(trial)) : [];
   return (
     <>
-      <JsonLd data={faqPage(faqs)} />
-      <PricingClient trialText={settings.pricing_trial_text} initialPlans={plans} faqs={faqs} />
+      {faqs.length > 0 && <JsonLd data={faqPage(faqs)} />}
+      <PricingClient copy={copy} trialText={trial} initialPlans={plans} faqs={faqs} />
     </>
   );
 }

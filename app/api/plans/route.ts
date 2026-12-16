@@ -6,7 +6,7 @@ export async function GET() {
   try {
     const response = await fetch(UPSTREAM, {
       headers: { accept: "application/json" },
-      next: { revalidate: 60 },
+      cache: "no-store",
     });
     const text = await response.text();
     let data: unknown;

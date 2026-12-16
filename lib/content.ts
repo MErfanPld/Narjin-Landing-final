@@ -62,10 +62,10 @@ export function normalizeContent(pc: PageContent | null | undefined): Record<str
 /** خواندن یک صفحه از v2؛ null در صورت خطا/عدم دسترسی. */
 export async function fetchContent(page: string): Promise<PageContent | null> {
   try {
-    const res = await fetch(`${BASE}/${encodeURIComponent(page)}/`, {
+    const res = await fetch(`${BASE}/${encodeURIComponent(page)}/?compact=1`, {
       headers: { accept: "application/json" },
-      next: { revalidate: 60 },
-      signal: AbortSignal.timeout(8000),
+      cache: "no-store",
+      signal: AbortSignal.timeout(2500),
     });
     if (!res.ok) return null;
     const d = (await res.json()) as PageContent;

@@ -173,32 +173,6 @@ export const DEFAULT_SITE: SiteContent = {
   hero_video: { video: null, poster: null },
 };
 
-const UPSTREAM = `${process.env.NARJIN_API_URL ?? "https://api.narjin.ir"}/landing/site/`;
-
-/** فقط روی سرور استفاده شود. در صورت خطا، مقادیر پیش‌فرض برمی‌گردد. */
-export async function getSite(): Promise<SiteContent> {
-  try {
-    const res = await fetch(UPSTREAM, {
-      headers: { accept: "application/json" },
-      next: { revalidate: 60 },
-      signal: AbortSignal.timeout(8000),
-    });
-    if (!res.ok) return DEFAULT_SITE;
-    const d = (await res.json()) as Partial<SiteContent>;
-    return {
-      settings: { ...DEFAULT_SITE.settings, ...(d.settings ?? {}) },
-      chips: d.chips ?? DEFAULT_SITE.chips,
-      features: d.features ?? DEFAULT_SITE.features,
-      comparison: d.comparison ?? DEFAULT_SITE.comparison,
-      testimonials: d.testimonials ?? DEFAULT_SITE.testimonials,
-      faqs: d.faqs ?? DEFAULT_SITE.faqs,
-      hero_video: d.hero_video ?? DEFAULT_SITE.hero_video,
-    };
-  } catch {
-    return DEFAULT_SITE;
-  }
-}
-
 /** شمارهٔ موبایل را به نمایش فارسی (اعداد فارسی) تبدیل می‌کند. */
 export function toFaDigits(s: string): string {
   return s.replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[Number(d)]);

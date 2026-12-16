@@ -1,3 +1,5 @@
+import { getSite, pageCopy, pageMetadata } from "@/lib/pages";
+import { editor } from "@/lib/editor";
 import { Metadata } from "next";
 import Hero from "./components/home/hero";
 import ProductVideo from "./components/home/product-video";
@@ -8,7 +10,6 @@ import PricingTeaser from "./components/home/pricing-teaser";
 import TrialBanner from "./components/home/trial-banner";
 import Faq from "./components/home/faq";
 import ContactForm from "./components/home/contact-form";
-import { getSite } from "@/lib/site";
 import { JsonLd, SITE_URL, faqPage } from "@/lib/jsonld";
 
 const metadata: Metadata = {
@@ -27,8 +28,7 @@ const metadata: Metadata = {
   robots: "index, follow",
   openGraph: {
     title: "نرم‌افزار مدیریت سالن زیبایی و آرایشگاه و نوبت‌دهی | نارژین",
-    description:
-      "نوبت‌دهی آنلاین، مدیریت مشتریان و کارکنان و گزارش‌های مالی سالن زیبایی و آرایشگاه با نارژین.",
+    description: "نوبت‌دهی آنلاین، مدیریت مشتریان و کارکنان و گزارش‌های مالی سالن زیبایی و آرایشگاه با نارژین.",
     type: "website",
     locale: "fa_IR",
     url: "https://narjin.ir/",
@@ -36,23 +36,27 @@ const metadata: Metadata = {
   },
 };
 
-// محتوا از API (پنل مدیریت) می‌آید و هر ۶۰ ثانیه تازه می‌شود
-export const revalidate = 60;
-
 export async function generateMetadata(): Promise<Metadata> {
   const { settings } = await getSite();
-  return {
-    ...metadata,
-    title: settings.meta_title,
-    description: settings.meta_description,
-    openGraph: { ...metadata.openGraph, title: settings.meta_title, description: settings.meta_description, images: [{ url: "/images/logo-main.png", width: 1280, height: 1280, alt: "لوگوی نارژین" }] },
-  };
+  return pageMetadata("home", { ...metadata, title: settings.meta_title, description: settings.meta_description });
 }
 
 export default async function Home() {
-  const site = await getSite();
+  const [base, copy] = await Promise.all([getSite(), pageCopy("home")]);
+  const { show, text, link } = editor(copy);
+  const settings = { ...base.settings };
+  for (const name of Object.keys(settings) as (keyof typeof settings)[]) {
+    const read = name === "hero_cta_url" ? link : text;
+    settings[name] = read("setting." + name, settings[name]);
+  }
+  const site = { ...base, settings };
   return (
     <main>
+      {!show("hero") && (
+        <div className="pt-20">
+          <h1 className="sr-only">{site.settings.hero_title}</h1>
+        </div>
+      )}
       <JsonLd
         data={[
           {
@@ -63,21 +67,21 @@ export default async function Home() {
             applicationCategory: "BusinessApplication",
             operatingSystem: "Web",
             inLanguage: "fa-IR",
-            description: site.settings.meta_description,
+            description: text("seo.description", site.settings.meta_description),
             publisher: { "@id": `${SITE_URL}/#organization` },
           },
-          ...(site.faqs.length ? [faqPage(site.faqs)] : []),
+          ...(show("faq") && site.faqs.length ? [faqPage(site.faqs)] : []),
         ]}
       />
-      <Hero site={site} />
-      <ProductVideo site={site} />
-      <Features site={site} />
-      <Comparison site={site} />
-      <Testimonials site={site} />
-      <PricingTeaser site={site} />
-      <TrialBanner settings={site.settings} />
-      <Faq site={site} />
-      <ContactForm site={site} />
+      {show("hero") && <Hero copy={copy} site={site} />}
+      {show("video") && <ProductVideo copy={copy} site={site} />}
+      {show("features") && <Features copy={copy} site={site} />}
+      {show("comparison") && <Comparison copy={copy} site={site} />}
+      {show("testimonials") && <Testimonials copy={copy} site={site} />}
+      {show("pricing") && <PricingTeaser copy={copy} site={site} />}
+      {show("trial") && <TrialBanner copy={copy} settings={site.settings} />}
+      {show("faq") && <Faq copy={copy} site={site} />}
+      {show("contact") && <ContactForm copy={copy} site={site} />}
     </main>
   );
 }

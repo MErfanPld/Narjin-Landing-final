@@ -1,6 +1,8 @@
+import { editor, type Copy } from "@/lib/editor";
 import type { SiteContent } from "@/lib/site";
 
-export default function Comparison({ site }: { site: SiteContent }) {
+export default function Comparison({ copy, site }: { copy: Copy; site: SiteContent }) {
+  const { text } = editor(copy);
   const st = site.settings;
   const without = site.comparison.without;
   const withNarjin = site.comparison.with;
@@ -9,7 +11,9 @@ export default function Comparison({ site }: { site: SiteContent }) {
     <section id="comparison" className="bg-deep-forest text-on-deep-forest py-16 sm:py-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14 flex flex-col items-center gap-3 sm:gap-4">
-          <span className="font-label text-label-md text-accent">مقایسه قبل و بعد از نارژین</span>
+          <span className="font-label text-label-md text-accent">
+            {text("comparison.caption", "مقایسه قبل و بعد از نارژین")}
+          </span>
           <h2 className="font-display text-[26px] leading-[1.55] sm:text-display-md text-on-deep-forest text-balance">
             {st.comparison_title || "تفاوت یک سالن و آرایشگاه سنتی با سالن و آرایشگاهی که هوشمند مدیریت می‌شود"}
           </h2>
@@ -22,12 +26,15 @@ export default function Comparison({ site }: { site: SiteContent }) {
                 {st.comparison_without_title || "بدون نارژین"}
               </h3>
               <span className="rounded-full bg-error-container text-on-error-container px-3 py-1 font-label text-label-sm">
-                روش سنتی
+                {text("comparison.caption2", "روش سنتی")}
               </span>
             </div>
             <ul className="flex flex-col gap-4">
               {without.map((item) => (
-                <li key={item} className="flex items-start gap-3 font-body text-body-md sm:text-body-lg text-on-charcoal/80">
+                <li
+                  key={item}
+                  className="flex items-start gap-3 font-body text-body-md sm:text-body-lg text-on-charcoal/80"
+                >
                   <span className="material-symbols-outlined text-error-container shrink-0" aria-hidden="true">
                     close
                   </span>
@@ -43,7 +50,7 @@ export default function Comparison({ site }: { site: SiteContent }) {
                 {st.comparison_with_title || "با نارژین"}
               </h3>
               <span className="rounded-full bg-primary text-on-primary px-3 py-1 font-label text-label-sm">
-                مدیریت هوشمند
+                {text("comparison.caption3", "مدیریت هوشمند")}
               </span>
             </div>
             <ul className="flex flex-col gap-4">

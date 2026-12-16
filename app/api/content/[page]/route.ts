@@ -14,7 +14,7 @@ export async function GET(
     }
     const response = await fetch(`${UPSTREAM}/${encodeURIComponent(page)}/`, {
       headers: { accept: "application/json" },
-      next: { revalidate: 60 },
+      cache: "no-store",
     });
     const text = await response.text();
     let data: unknown;

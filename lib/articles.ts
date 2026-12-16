@@ -26,7 +26,7 @@ type ArticleResult =
   | { status: "missing" }
   | { status: "error" };
 
-const API_BASE = "https://api.narjin.ir/landing/article";
+const API_BASE = `${process.env.NARJIN_API_URL ?? "https://api.narjin.ir"}/landing/article`;
 
 function sanitizeArticleContent(content: string): string {
   return sanitizeHtml(content, {
@@ -136,7 +136,7 @@ async function fetchArticle(slug: string): Promise<ArticleResult> {
       `${API_BASE}/${encodeURIComponent(slug)}/`,
       {
         headers: { Accept: "application/json" },
-        next: { revalidate: 60 }
+        cache: "no-store"
       }
     );
 
@@ -209,14 +209,14 @@ export type ArticleListItem = Pick<
   | "created_at"
 >;
 
-const ARTICLES_LIST_API = "https://api.narjin.ir/landing/article/";
+const ARTICLES_LIST_API = API_BASE + "/";
 
 export const fetchArticles = cache(
   async (): Promise<ArticleListItem[] | null> => {
     try {
       const response = await fetch(ARTICLES_LIST_API, {
         headers: { Accept: "application/json" },
-        next: { revalidate: 60 },
+        cache: "no-store",
       });
 
       if (!response.ok) {

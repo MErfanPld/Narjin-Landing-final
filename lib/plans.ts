@@ -1,13 +1,13 @@
 import type { Plan } from "./api";
 
-/** لیست پلن‌ها از API نارژین (سمت سرور، با revalidate). */
+/** لیست پلن‌ها از API نارژین (سمت سرور). */
 const PLANS_URL = `${process.env.NARJIN_API_URL ?? "https://api.narjin.ir"}/landing/plans/`;
 
 export async function getPlans(): Promise<Plan[] | null> {
   try {
     const res = await fetch(PLANS_URL, {
       headers: { accept: "application/json" },
-      next: { revalidate: 60 },
+      cache: "no-store",
       signal: AbortSignal.timeout(8000),
     });
     if (!res.ok) return null;

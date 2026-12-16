@@ -1,19 +1,11 @@
 import type { Metadata } from "next";
-import { Vazirmatn } from "next/font/google";
+import "@fontsource-variable/vazirmatn/index.css";
+import { getSite, pageCopy } from "@/lib/pages";
+import { editor } from "@/lib/editor";
 import "./globals.css";
 import Navbar from "./components/Navbar/Navbar";
 import Footer from "./components/Footer/Footer";
-import { getSite } from "@/lib/site";
 import { JsonLd, SITE_URL, intlPhone } from "@/lib/jsonld";
-
-// فونت اصلی سایت: Vazirmatn (طراحی جدید نارژین) — از Google Fonts با swap و preload خودکار.
-const mainFont = Vazirmatn({
-  subsets: ["arabic", "latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  display: "swap",
-  variable: "--font-main",
-});
-
 
 export const metadata: Metadata = {
   title: "نارژین | نرم‌افزار نوبت‌دهی و مدیریت سالن زیبایی و آرایشگاه",
@@ -43,25 +35,15 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const site = await getSite();
+  const [site, copy] = await Promise.all([getSite(), pageCopy("global")]);
+  const { show } = editor(copy);
   return (
     <html lang="fa" dir="rtl">
       <head>
-        <link
-          rel="icon"
-          href="/images/favicon-32.png"
-          type="image/png"
-          sizes="32x32"
-        />
+        <link rel="icon" href="/images/favicon-32.png" type="image/png" sizes="32x32" />
         <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
-          rel="stylesheet"
-        />
       </head>
-      <body
-        className={`${mainFont.variable} antialiased`}
-      >
+      <body className={"antialiased"}>
         <JsonLd
           data={[
             {
@@ -92,9 +74,9 @@ export default async function RootLayout({
             },
           ]}
         />
-        <Navbar />
+        {show("nav") && <Navbar copy={copy} />}
         {children}
-        <Footer settings={site.settings} />
+        {show("footer") && <Footer settings={site.settings} copy={copy} />}
       </body>
     </html>
   );
