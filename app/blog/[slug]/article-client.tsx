@@ -43,10 +43,18 @@ const relatedArticles = [
 
 export default function ArticleClient({ article }: Props) {
   const progressRef = useRef<HTMLDivElement>(null);
+  const coverRef = useRef<HTMLImageElement>(null);
   const [activeSection, setActiveSection] = useState("");
 
   const heroSrc =
     resolveArticleImage(article.image) || "/images/slider-2.jpg";
+
+  useEffect(() => {
+    const cover = coverRef.current;
+    if (cover?.complete && !cover.naturalWidth) {
+      cover.src = "/images/slider-1.avif";
+    }
+  }, [heroSrc]);
 
   const headings = article.headings || [];
 
@@ -119,7 +127,7 @@ export default function ArticleClient({ article }: Props) {
   };
 
   return (
-    <main className="min-h-screen bg-warm-ivory text-on-warm-ivory font-body antialiased">
+    <main className="article-page min-h-screen bg-warm-ivory text-on-warm-ivory font-body antialiased">
 
       <div className="fixed top-20 left-0 right-0 h-1 bg-dark-green/40 z-40">
         <div
@@ -130,16 +138,6 @@ export default function ArticleClient({ article }: Props) {
       </div>
 
       <section className="relative overflow-hidden bg-deep-forest text-on-deep-forest pt-28 sm:pt-32 pb-14 sm:pb-20">
-
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={heroSrc}
-          alt=""
-          aria-hidden="true"
-          className="absolute inset-0 w-full h-full object-cover opacity-25 pointer-events-none"
-        />
-
-        <div className="absolute inset-0 bg-gradient-to-t from-deep-forest via-deep-forest/85 to-deep-forest/75 pointer-events-none" />
 
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 flex flex-col gap-5 sm:gap-6">
 
@@ -160,6 +158,7 @@ export default function ArticleClient({ article }: Props) {
 
             <div className="flex items-center gap-3">
               <img
+              ref={coverRef}
                 src="/images/logo-main.png"
                 alt="نارژین"
                 className="w-12 h-12 rounded-full object-cover border border-mint/40"
@@ -177,16 +176,6 @@ export default function ArticleClient({ article }: Props) {
             </div>
 
             <div className="flex items-center gap-2">
-
-              <button
-                type="button"
-                aria-label="نشانه‌گذاری مقاله"
-                className="w-10 h-10 rounded-full bg-dark-green border border-accent/40 text-mint flex items-center justify-center hover:bg-primary transition-colors cursor-pointer"
-              >
-                <span className="material-symbols-outlined text-headline-sm" aria-hidden="true">
-                  bookmark
-                </span>
-              </button>
 
               <button
                 type="button"
@@ -211,10 +200,15 @@ export default function ArticleClient({ article }: Props) {
           <div className="max-w-5xl mx-auto mb-10 sm:mb-14 rounded-2xl overflow-hidden border border-outline-variant shadow-xl aspect-video bg-surface-container">
 
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+              <img
               src={heroSrc}
               alt={article.title || "تصویر مقاله"}
               className="w-full h-full object-cover"
+                onError={(event) => {
+                  if (!event.currentTarget.src.endsWith("/images/slider-1.avif")) {
+                    event.currentTarget.src = "/images/slider-1.avif";
+                  }
+                }}
             />
 
           </div>

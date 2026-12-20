@@ -2,14 +2,11 @@ import { getSite, pageCopy, pageMetadata } from "@/lib/pages";
 import { editor } from "@/lib/editor";
 import { Metadata } from "next";
 import Hero from "./components/home/hero";
-import ProductVideo from "./components/home/product-video";
 import Features from "./components/home/features";
-import Comparison from "./components/home/comparison";
-import Testimonials from "./components/home/testimonials";
+import BookingSteps from "./components/home/booking-steps";
 import PricingTeaser from "./components/home/pricing-teaser";
 import TrialBanner from "./components/home/trial-banner";
 import Faq from "./components/home/faq";
-import ContactForm from "./components/home/contact-form";
 import { JsonLd, SITE_URL, faqPage } from "@/lib/jsonld";
 
 const metadata: Metadata = {
@@ -74,14 +71,11 @@ export default async function Home() {
         ]}
       />
       {show("hero") && <Hero copy={copy} site={site} />}
-      {show("video") && <ProductVideo copy={copy} site={site} />}
+      {show("comparison") && <BookingSteps />}
       {show("features") && <Features copy={copy} site={site} />}
-      {show("comparison") && <Comparison copy={copy} site={site} />}
-      {show("testimonials") && <Testimonials copy={copy} site={site} />}
       {show("pricing") && <PricingTeaser copy={copy} site={site} />}
-      {show("trial") && <TrialBanner copy={copy} settings={site.settings} />}
       {show("faq") && <Faq copy={copy} site={site} />}
-      {show("contact") && <ContactForm copy={copy} site={site} />}
+      {show("trial") && <TrialBanner copy={copy} settings={site.settings} />}
     </main>
   );
 }

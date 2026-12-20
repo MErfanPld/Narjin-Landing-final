@@ -221,7 +221,7 @@ export default function FeaturesPage({ copy, faqs }: { copy: Copy; faqs: { quest
           <div className="absolute inset-0 bg-grain opacity-70 pointer-events-none" />
 
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-12 items-center">
-            <div className="lg:col-span-6 flex flex-col items-start gap-5 sm:gap-6 min-w-0">
+            <div className="lg:col-span-12 max-w-3xl flex flex-col items-start gap-5 sm:gap-6 min-w-0">
               {show("badge") && (
                 <span className="inline-flex items-center gap-2 rounded-full bg-dark-green border border-accent/40 px-4 py-1.5 font-label text-label-sm sm:text-label-md text-mint">
                   {text("hero.caption", "۱۵ قابلیت تخصصی مدیریت سالن و آرایشگاه")}
@@ -258,69 +258,7 @@ export default function FeaturesPage({ copy, faqs }: { copy: Copy; faqs: { quest
               </div>
             </div>
 
-            <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4 min-w-0">
-              <div className="rounded-[24px] bg-warm-ivory text-on-warm-ivory p-5 sm:p-6 border border-outline-variant shadow-2xl flex flex-col gap-4">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-headline text-label-lg text-primary">
-                    {text("hero.caption2", "تقویم امروز سالن و آرایشگاه")}
-                  </span>
-                  <span className="rounded-full bg-mint text-on-mint px-3 py-1 font-label text-label-sm tabular-nums">
-                    {text("hero.caption3", "۱۸ نوبت فعال")}
-                  </span>
-                </div>
-                <div className="flex flex-col gap-2.5">
-                  <div className="rounded-lg bg-surface-container p-3 border-r-4 border-primary flex items-center justify-between gap-2">
-                    <span className="font-label text-label-md text-on-surface">
-                      {text("hero.caption4", "رنگ و لایت • سارا م.")}
-                    </span>
-                    <span className="font-mono text-label-sm text-primary tabular-nums" dir="ltr">
-                      11:00
-                    </span>
-                  </div>
-                  <div className="rounded-lg bg-surface-container-low p-3 flex items-center justify-between gap-2">
-                    <span className="font-label text-label-md text-on-surface">
-                      {text("hero.caption5", "فیشال تخصصی • مهسا ر.")}
-                    </span>
-                    <span className="font-mono text-label-sm text-on-surface-variant tabular-nums" dir="ltr">
-                      13:30
-                    </span>
-                  </div>
-                  <div className="rounded-lg bg-surface-container-low p-3 flex items-center justify-between gap-2">
-                    <span className="font-label text-label-md text-on-surface">
-                      {text("hero.caption6", "کوتاهی ژورنالی • نگین ک.")}
-                    </span>
-                    <span className="font-mono text-label-sm text-on-surface-variant tabular-nums" dir="ltr">
-                      15:00
-                    </span>
-                  </div>
-                </div>
-              </div>
 
-              <div className="rounded-[24px] bg-dark-green text-on-dark-green p-5 sm:p-6 border border-accent/40 shadow-2xl flex flex-col justify-between gap-5 sm:gap-6">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-label text-label-md text-accent">{text("hero.caption7", "درآمد لحظه‌ای")}</span>
-                  <span className="material-symbols-outlined text-mint" aria-hidden="true">
-                    trending_up
-                  </span>
-                </div>
-                <div className="flex flex-col gap-1">
-                  <span className="font-display text-headline-lg text-on-deep-forest tabular-nums">
-                    {text("hero.caption8", "۴۲,۸۰۰,۰۰۰ ت")}
-                  </span>
-                  <span className="font-body text-body-sm text-mint">
-                    {text("hero.caption9", "فروش ثبت‌شده این هفته")}
-                  </span>
-                </div>
-                <div className="rounded-lg bg-deep-forest p-3 flex items-center justify-between gap-2">
-                  <span className="font-label text-label-sm text-mint">
-                    {text("hero.caption10", "نوبت‌های آنلاین")}
-                  </span>
-                  <span className="font-label text-label-md text-on-deep-forest tabular-nums">
-                    {text("hero.caption11", "٪۸۶ خودکار")}
-                  </span>
-                </div>
-              </div>
-            </div>
           </div>
         </section>
       )}
@@ -429,7 +367,7 @@ export default function FeaturesPage({ copy, faqs }: { copy: Copy; faqs: { quest
       {show("showcase") && (
         <section className="bg-soft-mint text-on-soft-mint py-16 sm:py-24 bg-botanical-grid">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-center">
-            <div className="lg:col-span-5 flex flex-col gap-5 min-w-0">
+            <div className="lg:col-span-12 max-w-3xl flex flex-col gap-5 min-w-0">
               <span className="font-label text-label-md text-primary">
                 {text("showcase.caption", "داشبورد یکپارچه و دسترسی موبایل")}
               </span>
@@ -442,70 +380,9 @@ export default function FeaturesPage({ copy, faqs }: { copy: Copy; faqs: { quest
                   "چه پشت میز پذیرش باشید و چه در سفر، گزارش‌های لحظه‌ای فروش، وضعیت صندلی‌های خالی و نوبت‌های آنلاین همیشه همراه شماست.",
                 )}
               </p>
-              <div className="grid grid-cols-2 gap-4 pt-2">
-                <div className="rounded-xl bg-warm-ivory border border-outline-variant p-4">
-                  <span className="block font-display text-headline-md text-primary tabular-nums">
-                    {text("showcase.caption2", "۹۹.۹٪")}
-                  </span>
-                  <span className="font-body text-body-sm text-on-surface-variant">
-                    {text("showcase.caption3", "پایداری سرور و دسترسی")}
-                  </span>
-                </div>
-                <div className="rounded-xl bg-warm-ivory border border-outline-variant p-4">
-                  <span className="block font-display text-headline-md text-primary tabular-nums">
-                    {text("showcase.caption4", "۳۰ ثانیه")}
-                  </span>
-                  <span className="font-body text-body-sm text-on-surface-variant">
-                    {text("showcase.caption5", "زمان ثبت نوبت مشتری")}
-                  </span>
-                </div>
-              </div>
             </div>
 
-            {show("showcase.src") && (
-              <div className="lg:col-span-7 rounded-[24px] bg-deep-forest text-on-deep-forest p-5 sm:p-8 border border-accent/40 shadow-2xl flex flex-col gap-5 sm:gap-6 min-w-0">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-dark-green pb-4">
-                  <div className="flex items-center gap-3">
-                    <span className="w-3 h-3 rounded-full bg-mint" />
-                    <span className="font-headline text-headline-sm text-on-deep-forest">
-                      {text("showcase.caption6", "نمای زنده داشبورد مدیریت نارژین")}
-                    </span>
-                  </div>
-                  <span className="font-mono text-label-sm text-accent">{text("showcase.caption7", "آذر ۱۴۰۵")}</span>
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                  <div className="rounded-xl bg-dark-green p-4 border border-accent/25">
-                    <span className="block font-label text-label-sm text-accent">
-                      {text("showcase.caption8", "درآمد امروز")}
-                    </span>
-                    <span className="font-headline text-headline-md text-mint tabular-nums">
-                      {text("showcase.caption9", "۱۲,۴۰۰,۰۰۰ ت")}
-                    </span>
-                  </div>
-                  <div className="rounded-xl bg-dark-green p-4 border border-accent/25">
-                    <span className="block font-label text-label-sm text-accent">
-                      {text("showcase.caption10", "نوبت‌های آنلاین")}
-                    </span>
-                    <span className="font-headline text-headline-md text-mint tabular-nums">
-                      {text("showcase.caption11", "۲۴ نوبت")}
-                    </span>
-                  </div>
-                  <div className="rounded-xl bg-dark-green p-4 border border-accent/25">
-                    <span className="block font-label text-label-sm text-accent">
-                      {text("showcase.caption12", "مشتریان جدید")}
-                    </span>
-                    <span className="font-headline text-headline-md text-mint tabular-nums">
-                      {text("showcase.caption13", "۷ نفر")}
-                    </span>
-                  </div>
-                </div>
-                <PageImage
-                  src={link("showcase.src", "/images/slider-2.jpg")}
-                  alt={text("showcase.alt", "فضای سالن زیبایی و آرایشگاه مدرن متصل به نارژین")}
-                  className="w-full h-48 sm:h-56 object-cover rounded-xl border border-accent/30"
-                />
-              </div>
-            )}
+
           </div>
         </section>
       )}

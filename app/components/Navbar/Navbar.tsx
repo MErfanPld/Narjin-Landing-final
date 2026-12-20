@@ -31,7 +31,7 @@ export default function Navbar({ copy }: { copy: Copy }) {
   }, [isMenuOpen]);
 
   return (
-    <header className="fixed top-0 inset-x-0 z-50 bg-deep-forest/90 backdrop-blur-md border-b border-dark-green">
+    <header className="fixed top-0 inset-x-0 z-50 bg-[#004532] border-b border-white/15">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4 lg:gap-8">
         {/* Brand */}
         {show("nav.href6") && (
@@ -88,7 +88,7 @@ export default function Navbar({ copy }: { copy: Copy }) {
           {show("nav.href7") && (
             <Link
               href={link("nav.href7", "/pricing")}
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-mint text-on-mint px-4 sm:px-6 py-2.5 font-label text-label-md sm:text-label-lg transition-transform hover:-translate-y-0.5 hover:bg-soft-mint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint"
+              className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[#fffdf8] text-[#004532] px-3 sm:px-6 py-2.5 font-label text-label-md sm:text-label-lg hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint"
             >
               {text("nav.button", "شروع رایگان")}
             </Link>
@@ -99,7 +99,7 @@ export default function Navbar({ copy }: { copy: Copy }) {
             aria-controls="mobile-nav-drawer"
             aria-label={isMenuOpen ? text("nav.label6", "بستن منو") : text("nav.label7", "باز کردن منو")}
             onClick={() => setIsMenuOpen((v) => !v)}
-            className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-accent/50 text-mint"
+            className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-white/35 text-white"
           >
             <span className="material-symbols-outlined text-[22px]" aria-hidden="true">
               {isMenuOpen ? "close" : "menu"}
@@ -112,7 +112,7 @@ export default function Navbar({ copy }: { copy: Copy }) {
       <div
         id="mobile-nav-drawer"
         className={
-          (isMenuOpen ? "" : "hidden ") + "lg:hidden border-t border-dark-green bg-deep-forest px-4 sm:px-6 py-5"
+          (isMenuOpen ? "" : "hidden ") + "lg:hidden border-t border-white/15 bg-[#004532] px-4 sm:px-6 py-5"
         }
       >
         <nav aria-label={text("nav.aria_label2", "منوی موبایل")} className="flex flex-col gap-1.5 mb-5">
@@ -141,7 +141,7 @@ export default function Navbar({ copy }: { copy: Copy }) {
           <Link
             href={link("nav.href8", "/pricing")}
             onClick={() => setIsMenuOpen(false)}
-            className="inline-flex w-full items-center justify-center rounded-full bg-mint text-on-mint px-4 py-3 font-label text-label-md"
+            className="inline-flex w-full items-center justify-center rounded-lg bg-[#fffdf8] text-[#004532] px-4 py-3 font-label text-label-md"
           >
             {text("nav.button2", "شروع رایگان")}
           </Link>

@@ -38,8 +38,7 @@ export default function Footer({ copy, settings }: { copy: Copy; settings: SiteS
     },
   ];
   return (
-    <footer className="relative overflow-hidden bg-deep-forest text-on-deep-forest border-t border-dark-green pt-12 sm:pt-16 lg:pt-20 pb-6 sm:pb-8">
-      <div className="absolute inset-0 bg-grain opacity-50 pointer-events-none" />
+    <footer className="relative overflow-hidden bg-[#004532] text-white border-t border-white/15 pt-12 sm:pt-16 lg:pt-20 pb-6 sm:pb-8">
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:gap-x-8 lg:grid-cols-12 lg:gap-x-10 border-b border-dark-green pb-10 sm:pb-12">
           {/* Brand */}

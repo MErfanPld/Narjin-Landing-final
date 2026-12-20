@@ -43,7 +43,7 @@ export default async function RootLayout({
         <link rel="icon" href="/images/favicon-32.png" type="image/png" sizes="32x32" />
         <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
       </head>
-      <body className={"antialiased"}>
+      <body className="site-shell antialiased">
         <JsonLd
           data={[
             {
