@@ -72,22 +72,27 @@ export function featureNote(pf: PlanFeature): string {
   return GENERIC_VALUES.has(v.toLowerCase()) ? "" : v;
 }
 
-/** اجتماع ویژگی‌های همهٔ پلن‌ها (به ترتیب اولین ظهور) تا همهٔ کارت‌ها یک‌اندازه و هم‌تراز شوند. */
-export function allPlanFeatures(plans: Plan[]): { id: number; title: string }[] {
-  const seen = new Map<number, string>();
+/** اجتماع قابلیت‌ها با کلید پایدار API، بدون بریدن فهرست هیچ پلنی. */
+export function allPlanFeatures(plans: Plan[]): { key: string; title: string }[] {
+  const seen = new Map<string, string>();
   for (const p of plans)
     for (const pf of p.features || []) {
-      const id = pf.feature?.id;
-      if (id != null && !seen.has(id)) seen.set(id, pf.feature.title);
+      const key = pf.feature?.key;
+      if (key && !seen.has(key)) seen.set(key, pf.feature.title);
     }
-  return Array.from(seen, ([id, title]) => ({ id, title }));
+  return Array.from(seen, ([key, title]) => ({ key, title }));
 }
 
-/** وضعیت یک ویژگی در یک پلن: اگر در پلن نباشد = ضربدر. */
-export function planFeatureState(plan: Plan, featureId: number): { included: boolean; note: string } {
-  const pf = (plan.features || []).find((x) => x.feature?.id === featureId);
-  if (!pf) return { included: false, note: "" };
-  return { included: isFeatureIncluded(pf), note: featureNote(pf) };
+/** نبود داده با غیرفعال بودن صریح فرق دارد. */
+export function planFeatureState(plan: Plan, featureKey: string): { included: boolean | null; note: string } {
+  const pf = (plan.features || []).find((x) => x.feature?.key === featureKey);
+  if (!pf) return { included: null, note: "" };
+  if (typeof pf.is_included === "boolean")
+    return { included: pf.is_included, note: pf.is_included ? featureNote(pf) : "" };
+  const value = (pf.value ?? "").trim().toLowerCase();
+  if (["false", "0", "no", "خیر", "ندارد", "✗"].includes(value)) return { included: false, note: "" };
+  if (["true", "1", "yes", "بله", "دارد", "✓"].includes(value)) return { included: true, note: "" };
+  return { included: null, note: "" };
 }
 
 /** ستون‌های گرید: تا ۴ (و ۵) پلن همیشه در «یک ردیف» (روی دسکتاپ). */

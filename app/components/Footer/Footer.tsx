@@ -2,9 +2,12 @@ import PageImage from "@/app/components/PageImage";
 import { editor, type Copy } from "@/lib/editor";
 import Link from "next/link";
 import type { SiteSettings } from "@/lib/site";
+import { FaInstagram, FaTelegramPlane, FaWhatsapp } from "react-icons/fa";
 
 const linkClass = "block font-body text-body-sm text-soft-mint/80 transition-colors hover:text-mint";
 const columnTitleClass = "font-headline text-label-lg text-mint mb-3 sm:mb-4";
+const socialLinkClass = "flex h-11 w-11 items-center justify-center rounded-full border border-accent/40 bg-dark-green text-mint transition-colors hover:bg-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
+const socialIconClass = "h-5 w-5";
 
 export default function Footer({ copy, settings }: { copy: Copy; settings: SiteSettings }) {
   const { text, link, show } = editor(copy);
@@ -69,11 +72,9 @@ export default function Footer({ copy, settings }: { copy: Copy; settings: SiteS
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={text("footer.aria_label", "اینستاگرام نارژین")}
-                  className="w-10 h-10 rounded-full bg-dark-green border border-accent/40 flex items-center justify-center text-mint hover:bg-primary transition-colors"
+                  className={socialLinkClass}
                 >
-                  <span className="material-symbols-outlined text-headline-sm" aria-hidden="true">
-                    photo_camera
-                  </span>
+                  <FaInstagram className={socialIconClass} aria-hidden="true" />
                 </a>
               )}
               {settings.telegram && (
@@ -82,11 +83,9 @@ export default function Footer({ copy, settings }: { copy: Copy; settings: SiteS
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={text("footer.aria_label2", "تلگرام نارژین")}
-                  className="w-10 h-10 rounded-full bg-dark-green border border-accent/40 flex items-center justify-center text-mint hover:bg-primary transition-colors"
+                  className={socialLinkClass}
                 >
-                  <span className="material-symbols-outlined text-headline-sm" aria-hidden="true">
-                    send
-                  </span>
+                  <FaTelegramPlane className={socialIconClass} aria-hidden="true" />
                 </a>
               )}
               {settings.whatsapp && (
@@ -95,11 +94,9 @@ export default function Footer({ copy, settings }: { copy: Copy; settings: SiteS
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={text("footer.aria_label3", "واتساپ نارژین")}
-                  className="w-10 h-10 rounded-full bg-dark-green border border-accent/40 flex items-center justify-center text-mint hover:bg-primary transition-colors"
+                  className={socialLinkClass}
                 >
-                  <span className="material-symbols-outlined text-headline-sm" aria-hidden="true">
-                    chat
-                  </span>
+                  <FaWhatsapp className={socialIconClass} aria-hidden="true" />
                 </a>
               )}
             </div>

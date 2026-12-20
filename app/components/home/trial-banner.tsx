@@ -4,8 +4,8 @@ import type { SiteSettings } from "@/lib/site";
 export default function TrialBanner({ copy, settings }: { copy: Copy; settings: SiteSettings }) {
   const { text } = editor(copy);
   return (
-    <section className="relative overflow-hidden bg-deep-forest text-on-deep-forest py-14 sm:py-18 lg:py-20">
-      <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center gap-4 sm:gap-5">
+    <section className="site-section relative overflow-hidden bg-deep-forest text-on-deep-forest">
+      <div className="site-container relative z-10 max-w-3xl text-center flex flex-col items-center gap-4 sm:gap-5">
         <h2 className="font-display text-[22px] leading-[1.7] sm:text-[26px] sm:leading-[1.65] lg:text-[30px] lg:leading-[1.6] text-on-deep-forest text-balance max-w-[24ch] sm:max-w-none">
           {text("trial.heading", "۱۴ روز اول کاملاً رایگان است؛ با تمامی ویژگی‌ها")}
         </h2>

@@ -7,10 +7,9 @@ import {
   type Plan,
   allPlanFeatures,
   durationLabel,
-  featureLine,
   featuredPlanId,
-  isFeatureIncluded,
   orderPlansForDisplay,
+  planFeatureState,
   planGridClass,
 } from "@/lib/api";
 
@@ -136,8 +135,8 @@ export default function PricingClient({
 
       {/* PLANS */}
       {show("plans") && (
-        <section id="plans-grid" className="bg-warm-ivory text-on-warm-ivory py-16 sm:py-24">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6">
+        <section id="plans-grid" className="site-section bg-warm-ivory text-on-warm-ivory">
+          <div className="site-container">
             {view === "loading" && (
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 {[1, 2, 3].map((i) => (
@@ -197,9 +196,10 @@ export default function PricingClient({
                 {orderPlansForDisplay(plans).map((plan) => {
                   const featured = plan.id === featuredId;
                   const cta = ctaFor(plan);
-                  const included = (plan.features || []).filter((pf) => isFeatureIncluded(pf)).slice(0, 3);
-                  const shownIds = new Set(included.map((pf) => pf.feature?.id));
-                  const missing = globalFeatures.find((f) => !shownIds.has(f.id));
+                  const rows = globalFeatures.map((feature) => ({
+                    ...feature,
+                    ...planFeatureState(plan, feature.key),
+                  }));
                   const period =
                     plan.price > 0
                       ? `/ ${durationLabel(plan.duration_days) || "ماه"}`
@@ -210,10 +210,10 @@ export default function PricingClient({
                       key={plan.id}
                       className={
                         featured
-                          ? "rounded-[24px] bg-deep-forest text-on-deep-forest border-2 border-accent p-6 sm:p-7 flex flex-col justify-between gap-6 shadow-2xl"
+                          ? "rounded-[24px] bg-deep-forest text-on-deep-forest border-2 border-accent site-card-space flex flex-col justify-between gap-6"
                           : plan.price <= 0
-                            ? "rounded-[24px] bg-surface-container-low border border-outline-variant p-6 sm:p-7 flex flex-col justify-between gap-6"
-                            : "rounded-[24px] bg-surface-container border border-outline-variant p-6 sm:p-7 flex flex-col justify-between gap-6"
+                            ? "rounded-[24px] bg-surface-container-low border border-outline-variant site-card-space flex flex-col justify-between gap-6"
+                            : "rounded-[24px] bg-surface-container border border-outline-variant site-card-space flex flex-col justify-between gap-6"
                       }
                     >
                       <div className="flex flex-col gap-4">
@@ -253,9 +253,9 @@ export default function PricingClient({
                             (featured ? "border-dark-green" : "border-outline-variant")
                           }
                         >
-                          {included.map((pf, idx) => (
+                          {rows.map((row) => (
                             <li
-                              key={`${plan.id}-${idx}`}
+                              key={`${plan.id}-${row.key}`}
                               className={
                                 "flex items-start gap-2 font-body text-body-sm " +
                                 (featured ? "text-on-deep-forest" : "text-on-surface")
@@ -268,19 +268,14 @@ export default function PricingClient({
                                 }
                                 aria-hidden="true"
                               >
-                                {featured ? "check_circle" : "check"}
+                                {row.included === null ? "help_outline" : row.included ? "check" : "close"}
                               </span>
-                              <span>{featureLine(pf)}</span>
+                              <span className={row.included === false ? "line-through" : ""}>
+                                {row.title}{row.included && row.note ? `: ${row.note}` : ""}
+                                {row.included === null ? " (اطلاعات نامشخص)" : ""}
+                              </span>
                             </li>
                           ))}
-                          {missing && (
-                            <li className="flex items-start gap-2 font-body text-body-sm text-on-surface-variant">
-                              <span className="material-symbols-outlined text-headline-sm shrink-0" aria-hidden="true">
-                                close
-                              </span>
-                              <span className="line-through">{missing.title}</span>
-                            </li>
-                          )}
                         </ul>
                       </div>
 

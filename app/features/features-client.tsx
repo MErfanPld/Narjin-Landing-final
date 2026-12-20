@@ -1,5 +1,4 @@
 "use client";
-import PageImage from "@/app/components/PageImage";
 import { editor, type Copy } from "@/lib/editor";
 
 import { useState } from "react";
@@ -208,17 +207,6 @@ export default function FeaturesPage({ copy, faqs }: { copy: Copy; faqs: { quest
       )}
       {show("hero") && (
         <section className="relative overflow-hidden bg-deep-forest text-on-deep-forest pt-28 sm:pt-32 pb-16 sm:pb-24">
-          {show("hero.src") && (
-            <PageImage
-              eager
-              src={link("hero.src", "/images/slider-2.jpg")}
-              alt=""
-              aria-hidden="true"
-              className="absolute inset-0 w-full h-full object-cover opacity-20 pointer-events-none"
-            />
-          )}
-          <div className="absolute inset-0 bg-gradient-to-b from-deep-forest/85 via-deep-forest/90 to-deep-forest pointer-events-none" />
-          <div className="absolute inset-0 bg-grain opacity-70 pointer-events-none" />
 
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-12 items-center">
             <div className="lg:col-span-12 max-w-3xl flex flex-col items-start gap-5 sm:gap-6 min-w-0">
@@ -359,30 +347,6 @@ export default function FeaturesPage({ copy, faqs }: { copy: Copy; faqs: { quest
                 );
               })}
             </div>
-          </div>
-        </section>
-      )}
-
-      {/* DASHBOARD SHOWCASE */}
-      {show("showcase") && (
-        <section className="bg-soft-mint text-on-soft-mint py-16 sm:py-24 bg-botanical-grid">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-center">
-            <div className="lg:col-span-12 max-w-3xl flex flex-col gap-5 min-w-0">
-              <span className="font-label text-label-md text-primary">
-                {text("showcase.caption", "داشبورد یکپارچه و دسترسی موبایل")}
-              </span>
-              <h2 className="font-display text-[28px] leading-[38px] sm:text-display-md text-on-surface">
-                {text("showcase.heading", "نبض سالن و آرایشگاه خود را از هر کجا در دست بگیرید")}
-              </h2>
-              <p className="font-body text-body-md sm:text-body-lg text-on-surface-variant">
-                {text(
-                  "showcase.body",
-                  "چه پشت میز پذیرش باشید و چه در سفر، گزارش‌های لحظه‌ای فروش، وضعیت صندلی‌های خالی و نوبت‌های آنلاین همیشه همراه شماست.",
-                )}
-              </p>
-            </div>
-
-
           </div>
         </section>
       )}

@@ -71,8 +71,8 @@ export default async function Home() {
         ]}
       />
       {show("hero") && <Hero copy={copy} site={site} />}
-      {show("comparison") && <BookingSteps />}
       {show("features") && <Features copy={copy} site={site} />}
+      {show("comparison") && <BookingSteps />}
       {show("pricing") && <PricingTeaser copy={copy} site={site} />}
       {show("faq") && <Faq copy={copy} site={site} />}
       {show("trial") && <TrialBanner copy={copy} settings={site.settings} />}

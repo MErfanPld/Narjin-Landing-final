@@ -1,25 +1,19 @@
 import { editor, type Copy } from "@/lib/editor";
 import type { SiteContent } from "@/lib/site";
 import { getPlans } from "@/lib/plans";
-import { type Plan, featureLine, featuredPlanId, isFeatureIncluded, orderPlansForDisplay } from "@/lib/api";
-
-function planBullets(plan: Plan): string[] {
-  return (plan.features || [])
-    .filter((pf) => isFeatureIncluded(pf) && (pf.feature?.title || pf.value))
-    .slice(0, 4)
-    .map(featureLine);
-}
+import { allPlanFeatures, featuredPlanId, orderPlansForDisplay, planFeatureState } from "@/lib/api";
 
 export default async function PricingTeaser({ copy, site }: { copy: Copy; site: SiteContent }) {
   const { text, link, show } = editor(copy);
   const plans = await getPlans();
   const display = plans ? orderPlansForDisplay(plans).slice(0, 3) : [];
   const featuredId = display.length ? featuredPlanId(display) : undefined;
+  const features = plans ? allPlanFeatures(plans) : [];
 
   return (
-    <section id="pricing" className="bg-warm-ivory text-on-warm-ivory py-16 sm:py-24">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14 flex flex-col items-center gap-3 sm:gap-4">
+    <section id="pricing" className="site-section bg-warm-ivory text-on-warm-ivory">
+      <div className="site-container">
+        <div className="site-section-heading text-center max-w-2xl mx-auto flex flex-col items-center gap-3 sm:gap-4">
           <span className="font-label text-label-md text-primary">
             {text("pricing.caption", "تعرفه‌های شفاف و انعطاف‌پذیر")}
           </span>
@@ -35,14 +29,14 @@ export default async function PricingTeaser({ copy, site }: { copy: Copy; site: 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8 items-stretch">
             {display.map((plan) => {
               const featured = plan.id === featuredId;
-              const bullets = planBullets(plan);
+              const rows = features.map((feature) => ({ ...feature, ...planFeatureState(plan, feature.key) }));
               return (
                 <article
                   key={plan.id}
                   className={
                     featured
-                      ? "rounded-[24px] bg-deep-forest text-on-deep-forest border-2 border-accent p-6 sm:p-8 flex flex-col justify-between gap-6 sm:gap-8 shadow-2xl"
-                      : "rounded-[24px] bg-surface-container-low border border-outline-variant p-6 sm:p-8 flex flex-col justify-between gap-6 sm:gap-8"
+                      ? "rounded-[24px] bg-deep-forest text-on-deep-forest border-2 border-accent site-card-space flex flex-col justify-between gap-6"
+                      : "rounded-[24px] bg-surface-container-low border border-outline-variant site-card-space flex flex-col justify-between gap-6"
                   }
                 >
                   <div className="flex flex-col gap-4">
@@ -76,16 +70,16 @@ export default async function PricingTeaser({ copy, site }: { copy: Copy; site: 
                           : text("pricing.label4", "/ ۱۴ روز اول")}
                       </span>
                     </div>
-                    {bullets.length > 0 && (
+                    {rows.length > 0 && (
                       <ul
                         className={
                           "flex flex-col gap-3 pt-4 border-t " +
                           (featured ? "border-dark-green" : "border-outline-variant")
                         }
                       >
-                        {bullets.map((b, i) => (
+                        {rows.map((row) => (
                           <li
-                            key={`${plan.id}-${i}`}
+                            key={`${plan.id}-${row.key}`}
                             className={
                               "flex items-start gap-2 font-body text-body-sm " +
                               (featured ? "text-on-deep-forest" : "text-on-surface")
@@ -98,9 +92,12 @@ export default async function PricingTeaser({ copy, site }: { copy: Copy; site: 
                               }
                               aria-hidden="true"
                             >
-                              {featured ? "check_circle" : "check"}
+                              {row.included === null ? "help_outline" : row.included ? "check" : "close"}
                             </span>
-                            <span>{b}</span>
+                            <span className={row.included === false ? "line-through" : ""}>
+                              {row.title}{row.included && row.note ? `: ${row.note}` : ""}
+                              {row.included === null ? " (اطلاعات نامشخص)" : ""}
+                            </span>
                           </li>
                         ))}
                       </ul>

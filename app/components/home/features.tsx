@@ -12,13 +12,13 @@ export default function Features({ copy, site }: { copy: Copy; site: SiteContent
   return (
     <section id="features" className="site-section bg-[#f2f5ee]" aria-labelledby="features-heading">
       <div className="site-container">
-        <div className="mb-10 max-w-2xl">
+        <div className="site-section-heading max-w-2xl">
           <span className="site-eyebrow">{text("features.caption", "امکانات نارژین")}</span>
           <h2 id="features-heading" className="site-heading mt-3">{site.settings.features_title}</h2>
         </div>
         <div className="grid gap-4 md:grid-cols-3">
           {features.map((feature) => (
-            <article className="site-panel p-6 sm:p-8" key={feature.title}>
+            <article className="site-panel site-card-space" key={feature.title}>
               <span className="material-symbols-outlined text-3xl text-[#004532]" aria-hidden="true">{feature.icon}</span>
               <h3 className="mt-5 text-xl font-bold text-[#004532]">{feature.title}</h3>
               <p className="mt-3 leading-8 text-[#41554a]">{feature.body}</p>
