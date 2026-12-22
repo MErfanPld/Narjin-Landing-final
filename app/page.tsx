@@ -2,6 +2,7 @@ import { getSite, pageCopy, pageMetadata } from "@/lib/pages";
 import { editor } from "@/lib/editor";
 import { Metadata } from "next";
 import Hero from "./components/home/hero";
+import ProductVideo from "./components/home/product-video";
 import Features from "./components/home/features";
 import BookingSteps from "./components/home/booking-steps";
 import PricingTeaser from "./components/home/pricing-teaser";
@@ -71,6 +72,7 @@ export default async function Home() {
         ]}
       />
       {show("hero") && <Hero copy={copy} site={site} />}
+      {show("video") && <ProductVideo copy={copy} site={site} />}
       {show("features") && <Features copy={copy} site={site} />}
       {show("comparison") && <BookingSteps />}
       {show("pricing") && <PricingTeaser copy={copy} site={site} />}
