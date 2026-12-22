@@ -2,6 +2,7 @@ import { editor } from "@/lib/editor";
 import { pageCopy, pageMetadata } from "@/lib/pages";
 import { Metadata } from "next";
 import Link from "next/link";
+import DocumentToc from "@/app/components/DocumentToc";
 
 const metadata: Metadata = {
   alternates: { canonical: "/privacy" },
@@ -10,9 +11,9 @@ const metadata: Metadata = {
     "سیاست حریم خصوصی نارژین درباره جمع‌آوری، استفاده، نگهداری و حفاظت از اطلاعات کاربران و مشتریان سالن‌ها و آرایشگاه‌های زیبایی.",
 };
 
-const pClass = "font-body text-body-md text-on-surface-variant leading-relaxed";
-const ulClass = "list-disc pr-6 flex flex-col gap-2 font-body text-body-md text-on-surface-variant leading-relaxed";
-const sectionClass = "flex flex-col gap-3 pt-6 border-t border-outline-variant scroll-mt-28";
+const pClass = "nr-legal-paragraph";
+const ulClass = "nr-legal-list";
+const sectionClass = "nr-legal-section";
 
 export function generateMetadata() {
   return pageMetadata("privacy", metadata);
@@ -37,68 +38,47 @@ export default async function PrivacyPage() {
     { id: "p12", label: text("toc.label12", "۱۱. تغییرات سیاست") },
     { id: "p13", label: text("toc.label13", "۱۲. تماس") },
   ];
+  const visibleToc = toc.filter((item) => show(item.id));
   return (
-    <main className="min-h-screen bg-warm-ivory pt-20 pb-20 sm:pb-24">
+    <main className="nr-document">
       {/* Document header banner */}
       {!show("hero") && (
-        <div className="pt-20">
+        <div>
           <h1 className="sr-only">{text("hero.title", "سیاست حفظ حریم خصوصی نارژین")}</h1>
         </div>
       )}
       {show("hero") && (
-        <section className="bg-deep-forest text-on-deep-forest py-12 sm:py-14 mb-10 sm:mb-14">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col gap-3">
+        <section className="nr-document-hero">
+          <div className="nr-wrap nr-document-hero-inner">
             <nav
               aria-label={text("hero.aria_label", "مسیر صفحه")}
-              className="flex flex-wrap items-center gap-2 font-label text-label-sm text-mint/80"
+              className="nr-crumb"
             >
               {show("hero.href") && (
-                <Link href={link("hero.href", "/")} className="hover:text-mint">
+                <Link href={link("hero.href", "/")} className="nr-document-home">
                   {text("hero.button", "خانه")}
                 </Link>
               )}
               <span aria-hidden="true">/</span>
-              <span className="text-mint">{text("hero.caption", "حریم خصوصی")}</span>
+              <span aria-current="page">{text("hero.caption", "حریم خصوصی")}</span>
             </nav>
-            <h1 className="mt-1 font-display text-[28px] leading-[40px] sm:text-display-md text-on-deep-forest">
+            <h1 className="nr-document-title">
               {text("hero.title", "سیاست حفظ حریم خصوصی نارژین")}
             </h1>
-            <span className="font-body text-body-sm text-accent tabular-nums">
+            <span className="nr-document-date">
               {text("hero.caption2", "آخرین به‌روزرسانی:")} {LAST_UPDATED}
             </span>
           </div>
         </section>
       )}
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-        {/* Sticky TOC */}
-        <aside className="lg:col-span-4 lg:sticky lg:top-28">
-          <div className="rounded-2xl bg-surface-container border border-outline-variant p-5 sm:p-6 flex flex-col gap-3">
-            <h2 className="font-headline text-headline-sm text-on-surface">{text("toc.heading", "فهرست بخش‌ها")}</h2>
-            <nav aria-label={text("toc.aria_label", "فهرست بخش‌ها")} className="flex flex-col gap-2.5">
-              {toc
-                .filter((item) => show(item.id))
-                .map((item, i) => (
-                  <a
-                    key={item.id}
-                    href={`#${item.id}`}
-                    className={
-                      i === 0
-                        ? "font-label text-label-md text-primary border-r-2 border-primary pr-3 py-0.5"
-                        : "font-body text-body-sm text-on-surface-variant hover:text-primary pr-3 py-0.5 transition-colors"
-                    }
-                  >
-                    {item.label}
-                  </a>
-                ))}
-            </nav>
-          </div>
-        </aside>
+      <div className={"nr-wrap nr-document-grid nr-legal-grid" + (visibleToc.length ? "" : " nr-document-single")}>
+        <DocumentToc title={text("toc.heading", "فهرست بخش‌ها")} ariaLabel={text("toc.aria_label", "فهرست بخش‌ها")} items={visibleToc} />
 
         {/* Privacy content */}
-        <article className="lg:col-span-8 max-w-prose w-full rounded-2xl bg-surface-container-low border border-outline-variant p-5 sm:p-8 lg:p-12 flex flex-col gap-8">
+        <article className="nr-legal-content">
           {show("p1") && (
-            <section id="p1" className="flex flex-col gap-3 scroll-mt-28">
+            <section id="p1" className="nr-legal-section">
               <h2 className="font-headline text-headline-md text-on-surface">{text("p1.heading", "مقدمه")}</h2>
               <p className={pClass}>
                 {text(
