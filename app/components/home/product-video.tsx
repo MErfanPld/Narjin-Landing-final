@@ -6,11 +6,25 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import type { SiteContent } from "@/lib/site";
 
+export function aparatEmbedUrl(value: string | null | undefined): string | null {
+  if (!value) return null;
+  try {
+    const url = new URL(value.trim());
+    if (url.protocol !== "https:" || !["aparat.com", "www.aparat.com"].includes(url.hostname) || url.port || url.username || url.password) return null;
+    const match = url.pathname.match(/^\/(?:v|video\/video\/embed\/videohash)\/([a-zA-Z0-9]+)(?:\/vt\/frame)?\/?$/);
+    if (!match || url.search || url.hash) return null;
+    return `https://www.aparat.com/video/video/embed/videohash/${match[1]}/vt/frame`;
+  } catch {
+    return null;
+  }
+}
+
 export default function ProductVideo({ copy, site }: { copy: Copy; site: SiteContent }) {
   const { text, link, show } = editor(copy);
   const [open, setOpen] = useState(false);
   const heroVideo = site.hero_video;
   const st = site.settings;
+  const embedUrl = aparatEmbedUrl(st.video_embed_url);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -121,14 +135,24 @@ export default function ProductVideo({ copy, site }: { copy: Copy; site: SiteCon
               </button>
             </div>
             <div className="aspect-video rounded-xl overflow-hidden bg-deep-forest">
-              <video
-                src={heroVideo.video || "/video/narjin-introduce.mp4"}
-                poster={heroVideo.poster || "/images/slider-2.jpg"}
-                controls
-                autoPlay
-                playsInline
-                className="w-full h-full object-cover"
-              />
+              {embedUrl ? (
+                <iframe
+                  src={embedUrl}
+                  title={text("video.aria_label2", "ویدیوی معرفی نارژین")}
+                  allow="autoplay; fullscreen; picture-in-picture"
+                  allowFullScreen
+                  className="w-full h-full"
+                />
+              ) : (
+                <video
+                  src={heroVideo.video || "/video/narjin-introduce.mp4"}
+                  poster={heroVideo.poster || "/images/slider-2.jpg"}
+                  controls
+                  autoPlay
+                  playsInline
+                  className="w-full h-full object-cover"
+                />
+              )}
             </div>
           </div>
         </div>
