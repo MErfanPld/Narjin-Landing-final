@@ -39,8 +39,9 @@ export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata("home", { ...metadata, title: settings.meta_title, description: settings.meta_description });
 }
 
-export default async function Home() {
-  const [base, copy] = await Promise.all([getSite(), pageCopy("home")]);
+export default async function Home({ searchParams }: { searchParams: Promise<{ cms_preview?: string }> }) {
+  const { cms_preview } = await searchParams;
+  const [base, copy] = await Promise.all([getSite(), pageCopy("home", cms_preview)]);
   const { show, text, link } = editor(copy);
   const settings = { ...base.settings };
   for (const name of Object.keys(settings) as (keyof typeof settings)[]) {
@@ -50,6 +51,7 @@ export default async function Home() {
   const site = { ...base, settings };
   return (
     <main>
+      {cms_preview && <meta name="robots" content="noindex,nofollow" />}
       {!show("hero") && (
         <div className="pt-20">
           <h1 className="sr-only">{site.settings.hero_title}</h1>
@@ -72,9 +74,9 @@ export default async function Home() {
         ]}
       />
       {show("hero") && <Hero copy={copy} site={site} />}
-      {show("video") && <ProductVideo copy={copy} site={site} />}
       {show("features") && <Features copy={copy} site={site} />}
-      {show("comparison") && <BookingSteps />}
+      {show("video") && <ProductVideo copy={copy} site={site} />}
+      {show("steps") && <BookingSteps copy={copy} />}
       {show("pricing") && <PricingTeaser copy={copy} site={site} />}
       {show("faq") && <Faq copy={copy} site={site} />}
       {show("trial") && <TrialBanner copy={copy} settings={site.settings} />}

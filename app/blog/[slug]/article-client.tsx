@@ -2,10 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import type { Article } from "@/lib/articles";
+import type { Article, ArticleListItem } from "@/lib/articles";
 
 interface Props {
   article: Article;
+  relatedArticles: ArticleListItem[];
 }
 
 function resolveArticleImage(src: string | null | undefined): string | null {
@@ -15,33 +16,13 @@ function resolveArticleImage(src: string | null | undefined): string | null {
   if (!value) return null;
   if (value.startsWith("https://")) return value;
   if (value.startsWith("//")) return `https:${value}`;
-  if (value.startsWith("/")) return `https://api.narjin.ir${value}`;
+  const api = process.env.NEXT_PUBLIC_NARJIN_API_URL ?? "https://api.narjin.ir";
+  if (value.startsWith("/")) return `${api}${value}`;
 
-  return `https://api.narjin.ir/${value.replace(/^\/+/, "")}`;
+  return `${api}/${value.replace(/^\/+/, "")}`;
 }
 
-const relatedArticles = [
-  {
-    id: 1,
-    title: "چگونه وفاداری مشتریان سالن و آرایشگاه را ۵۰٪ افزایش دهیم؟",
-    slug: "how-to-increase-customer-loyalty",
-    excerpt: "استراتژی‌های عملی برای ایجاد ارتباط عمیق با مراجعین..."
-  },
-  {
-    id: 2,
-    title: "تاثیر هوش مصنوعی بر آینده کلینیک‌های زیبایی",
-    slug: "ai-impact-on-beauty-clinics",
-    excerpt: "بررسی ابزارهای نوین و خودکارسازی فرآیندها..."
-  },
-  {
-    id: 3,
-    title: "اصول برندینگ شخصی برای متخصصین زیبایی",
-    slug: "personal-branding-for-beauty-professionals",
-    excerpt: "چگونه در شبکه‌های اجتماعی خود را به عنوان یک مرجع معتبر معرفی کنید..."
-  }
-];
-
-export default function ArticleClient({ article }: Props) {
+export default function ArticleClient({ article, relatedArticles }: Props) {
   const progressRef = useRef<HTMLDivElement>(null);
   const coverRef = useRef<HTMLImageElement>(null);
   const [activeSection, setActiveSection] = useState("");
@@ -127,7 +108,7 @@ export default function ArticleClient({ article }: Props) {
   };
 
   return (
-    <main className="article-page min-h-screen bg-warm-ivory text-on-warm-ivory font-body antialiased">
+    <main className="nr-article article-page min-h-screen bg-warm-ivory text-on-warm-ivory font-body antialiased">
 
       <div className="fixed top-20 left-0 right-0 h-1 bg-dark-green/40 z-40">
         <div
@@ -334,7 +315,7 @@ export default function ArticleClient({ article }: Props) {
                 </h3>
 
                 <p className="font-body text-body-sm text-on-surface-variant line-clamp-2">
-                  {post.excerpt}
+                  {post.meta_description || post.content.replace(/<[^>]*>/g, "").slice(0, 130)}
                 </p>
 
                 <span className="inline-flex items-center gap-2 text-primary font-label text-label-md pt-1">

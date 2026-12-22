@@ -6,8 +6,10 @@ export type PlanFeature = {
     title: string;
     key: string;
     description: string;
+    limit_key?: string;
   };
   value: string;
+  limit?: number | null;
   /** تیک/ضربدر از پنل مدیریت (API جدید)؛ اگر نبود از value حدس زده می‌شود */
   is_included?: boolean;
 };
@@ -34,7 +36,7 @@ export type Article = {
   created_at: string;
 };
 
-export const API_BASE = "https://api.narjin.ir";
+export const API_BASE = process.env.NEXT_PUBLIC_NARJIN_API_URL ?? "https://api.narjin.ir";
 
 export function formatPlanPrice(price: number): string {
   if (!price || price <= 0) return "رایگان";
@@ -68,6 +70,10 @@ const GENERIC_VALUES = new Set(["دارد", "ندارد", "خیر", "بله", "t
 
 /** توضیح اختیاری کنار ویژگی (مثلاً «تا ۲ نفر»)؛ مقدارهای عمومی دارد/ندارد نادیده گرفته می‌شود. */
 export function featureNote(pf: PlanFeature): string {
+  if (pf.feature?.limit_key && Object.prototype.hasOwnProperty.call(pf, "limit")) {
+    if (typeof pf.limit === "number") return `تا ${pf.limit.toLocaleString("fa-IR")}`;
+    if (pf.limit === null) return "نامحدود";
+  }
   const v = (pf.value ?? "").trim();
   return GENERIC_VALUES.has(v.toLowerCase()) ? "" : v;
 }

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-const UPSTREAM = "https://api.narjin.ir/landing/hero-video/";
+const UPSTREAM = `${process.env.NARJIN_API_URL ?? "https://api.narjin.ir"}/landing/hero-video/`;
 
 // ویدیوی قاب موبایل بخش اول؛ از پنل مدیریت (/manage/landing-videos/) آپلود می‌شود.
 export async function GET() {

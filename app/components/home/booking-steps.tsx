@@ -1,26 +1,37 @@
-const steps = [
-  { number: "۰۱", title: "لینک و کد سالن", body: "مشتری از لینک رزرو یا کد سالن وارد صفحهٔ شما می‌شود." },
-  { number: "۰۲", title: "انتخاب خدمت و ساعت", body: "خدمت، آرایشگر و زمان آزاد را در تقویم انتخاب می‌کند." },
-  { number: "۰۳", title: "ارسال درخواست", body: "درخواست رزرو ثبت می‌شود و وضعیت آن در پنل سالن و مشتری دیده می‌شود." },
-];
+import PageImage from "@/app/components/PageImage";
+import { editor, type Copy } from "@/lib/editor";
 
-export default function BookingSteps() {
+export default function BookingSteps({ copy }: { copy: Copy }) {
+  const { text, link } = editor(copy);
+  const steps = [1, 2, 3]
+    .map((n) => ({
+      n,
+      order: Number(copy[`steps.order${n}`] ?? n),
+      title: text(`steps.title${n}`, ["", "سالن خود را بسازید", "کارکنان و زمان‌های کاری را تنظیم کنید", "لینک رزرو و کد سالن را به مشتری بدهید"][n]),
+      body: text(`steps.body${n}`, ["", "اطلاعات سالن و خدماتتان را وارد کنید.", "مدت خدمات، ساعات و نوبت‌های قابل رزرو را مشخص کنید.", "مشتری درخواست خود را ثبت می‌کند و شما آن را مدیریت می‌کنید."][n]),
+    }))
+    .filter((step) => copy[`show.steps.${step.n}`] !== false)
+    .sort((a, b) => a.order - b.order || a.n - b.n);
   return (
-    <section className="site-section bg-[#fffdf8]" aria-labelledby="booking-heading">
-      <div className="site-container">
-        <div className="site-section-heading max-w-2xl">
-          <span className="site-eyebrow">مسیر رزرو</span>
-          <h2 id="booking-heading" className="site-heading mt-3">رزرو از سمت مشتری، ساده و روشن</h2>
+    <section id="how" className="nr-section nr-section-cream" aria-labelledby="steps-heading">
+      <div className="nr-wrap nr-split">
+        <PageImage
+          src={link("steps.src", "/images/redesign/editorial-1.jpg")}
+          alt={text("steps.alt", "آرایشگر در حال ارائهٔ خدمات به مشتری")}
+          className="nr-split-image"
+        />
+        <div>
+          <span className="nr-eyebrow">{text("steps.caption", "شروع کار")}</span>
+          <h2 id="steps-heading" className="nr-heading">{text("steps.heading", "از ساخت سالن تا اولین رزرو، در سه قدم")}</h2>
+          <ol className="nr-step-list">
+            {steps.map((step) => (
+              <li key={step.n}>
+                <span className="nr-step-number">{step.n.toLocaleString("fa-IR")}</span>
+                <div><strong>{step.title}</strong><p>{step.body}</p></div>
+              </li>
+            ))}
+          </ol>
         </div>
-        <ol className="grid gap-4 md:grid-cols-3">
-          {steps.map((step) => (
-            <li className="site-panel site-card-space" key={step.number}>
-              <span className="text-sm font-bold text-[#006348]">{step.number}</span>
-              <h3 className="mt-5 text-xl font-bold text-[#004532]">{step.title}</h3>
-              <p className="mt-3 leading-8 text-[#41554a]">{step.body}</p>
-            </li>
-          ))}
-        </ol>
       </div>
     </section>
   );

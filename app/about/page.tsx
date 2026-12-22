@@ -16,8 +16,9 @@ export function generateMetadata() {
   return pageMetadata("about", metadata);
 }
 
-export default async function AboutPage() {
-  const copy = await pageCopy("about");
+export default async function AboutPage({ searchParams }: { searchParams: Promise<{ cms_preview?: string }> }) {
+  const { cms_preview } = await searchParams;
+  const copy = await pageCopy("about", cms_preview);
   const { text, link, show } = editor(copy);
   const values = [
     {
@@ -69,7 +70,8 @@ export default async function AboutPage() {
   const email = settings.email || "support@narjin.ir";
 
   return (
-    <main className="bg-surface text-on-surface font-body antialiased">
+    <main className="nr-about bg-surface text-on-surface font-body antialiased">
+      {cms_preview && <meta name="robots" content="noindex,nofollow" />}
       {/* ABOUT HERO */}
       {!show("hero") && (
         <div className="pt-20">

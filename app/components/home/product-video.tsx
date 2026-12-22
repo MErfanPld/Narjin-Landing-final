@@ -2,7 +2,7 @@
 import PageImage from "@/app/components/PageImage";
 import { editor, type Copy } from "@/lib/editor";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import type { SiteContent } from "@/lib/site";
 
@@ -24,23 +24,11 @@ export default function ProductVideo({ copy, site }: { copy: Copy; site: SiteCon
   const [open, setOpen] = useState(false);
   const heroVideo = site.hero_video;
   const st = site.settings;
-  const embedUrl = aparatEmbedUrl(st.video_embed_url);
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
-    };
-    if (open) {
-      document.body.style.overflow = "hidden";
-      window.addEventListener("keydown", onKey);
-    } else {
-      document.body.style.overflow = "unset";
-    }
-    return () => {
-      document.body.style.overflow = "unset";
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [open]);
+  const source = typeof copy["video.embed_url"] === "string" ? copy["video.embed_url"] : st.video_embed_url;
+  const embedUrl = aparatEmbedUrl(source);
+  const mp4Url = typeof copy["video.mp4_url"] === "string" && copy["video.mp4_url"]
+    ? copy["video.mp4_url"] : heroVideo.video || "/video/narjin-introduce.mp4";
+  const duration = typeof copy["video.duration"] === "string" ? copy["video.duration"] : text("video.caption4", "");
 
   return (
     <section
@@ -56,6 +44,7 @@ export default function ProductVideo({ copy, site }: { copy: Copy; site: SiteCon
             <h2 className="font-display text-[26px] leading-[1.55] sm:text-display-md text-on-surface text-balance">
               {st.video_title || "ببینید نارژین چگونه روز کاری سالن و آرایشگاه شما را متحول می‌کند"}
             </h2>
+            {copy["video.description"] && <p className="nr-lead">{String(copy["video.description"])}</p>}
           </div>
           {show("video.href") && (
             <Link
@@ -72,7 +61,27 @@ export default function ProductVideo({ copy, site }: { copy: Copy; site: SiteCon
 
         {show("video.src") && (
           <div className="relative rounded-[32px] overflow-hidden border border-outline-variant shadow-2xl aspect-video bg-deep-forest group">
-            <PageImage
+            {open ? (
+              embedUrl ? (
+                <iframe
+                  src={embedUrl}
+                  title={text("video.aria_label2", "ویدیوی معرفی نارژین")}
+                  allow="fullscreen; picture-in-picture"
+                  allowFullScreen
+                  className="absolute inset-0 w-full h-full"
+                />
+              ) : (
+                <video
+                  src={mp4Url}
+                  poster={heroVideo.poster || "/images/slider-2.jpg"}
+                  controls
+                  autoPlay
+                  muted
+                  playsInline
+                  className="absolute inset-0 w-full h-full object-contain"
+                />
+              )
+            ) : <><PageImage
               src={link("video.src", "/images/slider-2.jpg")}
               alt={text("video.alt", "نمای سالن زیبایی و آرایشگاه مدرن با مدیریت دیجیتال نارژین")}
               className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -99,64 +108,12 @@ export default function ProductVideo({ copy, site }: { copy: Copy; site: SiteCon
                   {text("video.subheading", "از ثبت نوبت تا تسویه حساب و گزارش ماهانه")}
                 </h3>
               </div>
-              <span className="font-mono text-mono-md text-mint tabular-nums">
-                {text("video.caption4", "۰۲:۱۵ دقیقه")}
-              </span>
+              {duration && <span className="font-mono text-mono-md text-mint tabular-nums">{duration}</span>}
             </div>
+            </>}
           </div>
         )}
       </div>
-
-      {open && (
-        <div
-          className="fixed inset-0 z-[60] bg-deep-forest/90 flex items-center justify-center p-4 sm:p-6"
-          role="dialog"
-          aria-modal="true"
-          aria-label={text("video.aria_label2", "ویدیوی معرفی نارژین")}
-          onClick={() => setOpen(false)}
-        >
-          <div
-            className="w-full max-w-3xl rounded-[24px] bg-charcoal border border-accent/40 p-4 sm:p-6 flex flex-col gap-4"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center justify-between gap-3">
-              <h3 className="font-headline text-headline-sm text-mint">
-                {text("video.subheading2", "معرفی پلتفرم مدیریت سالن و آرایشگاه نارژین")}
-              </h3>
-              <button
-                type="button"
-                onClick={() => setOpen(false)}
-                aria-label={text("video.aria_label3", "بستن ویدیو")}
-                className="w-10 h-10 rounded-full bg-dark-green text-mint flex items-center justify-center hover:bg-primary transition-colors shrink-0"
-              >
-                <span className="material-symbols-outlined" aria-hidden="true">
-                  close
-                </span>
-              </button>
-            </div>
-            <div className="aspect-video rounded-xl overflow-hidden bg-deep-forest">
-              {embedUrl ? (
-                <iframe
-                  src={embedUrl}
-                  title={text("video.aria_label2", "ویدیوی معرفی نارژین")}
-                  allow="autoplay; fullscreen; picture-in-picture"
-                  allowFullScreen
-                  className="w-full h-full"
-                />
-              ) : (
-                <video
-                  src={heroVideo.video || "/video/narjin-introduce.mp4"}
-                  poster={heroVideo.poster || "/images/slider-2.jpg"}
-                  controls
-                  autoPlay
-                  playsInline
-                  className="w-full h-full object-cover"
-                />
-              )}
-            </div>
-          </div>
-        </div>
-      )}
     </section>
   );
 }

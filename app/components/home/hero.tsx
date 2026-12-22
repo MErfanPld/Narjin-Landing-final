@@ -1,29 +1,62 @@
+import PageImage from "@/app/components/PageImage";
 import { editor, type Copy } from "@/lib/editor";
 import type { SiteContent } from "@/lib/site";
 
 export default function Hero({ copy, site }: { copy: Copy; site: SiteContent }) {
-  const { show } = editor(copy);
+  const { text, link, show } = editor(copy);
   const st = site.settings;
-
   return (
-    <section id="hero" className="landing-hero site-section">
-      <div className="site-container">
-        <div className="site-content-width flex flex-col items-start gap-6">
-          {show("badge") && <span className="site-eyebrow">{st.hero_badge}</span>}
-          <h1 id="hero-title" className="max-w-[20ch] text-4xl font-bold leading-[1.55] text-[#004532] sm:text-5xl">
-            {st.hero_title}
-          </h1>
-          {show("description") && <p className="max-w-[54ch] text-base leading-8 text-[#41554a] sm:text-lg">{st.hero_subtitle}</p>}
-          <div className="flex flex-wrap items-center gap-4">
-            {show("primary") && st.hero_cta_url && (
-              <a className="site-button site-button-primary" href={st.hero_cta_url} target={st.hero_cta_url.startsWith("http") ? "_blank" : undefined} rel={st.hero_cta_url.startsWith("http") ? "noopener noreferrer" : undefined}>
-                شروع آزمایش رایگان
-              </a>
+    <>
+      <section id="hero" className="nr-hero" aria-labelledby="hero-title">
+        <div className="nr-wrap nr-hero-inner">
+          <div>
+            {show("badge") && <span className="nr-eyebrow">{st.hero_badge}</span>}
+            <h1 id="hero-title">{st.hero_title}</h1>
+            {show("description") && <p className="nr-lead">{st.hero_subtitle}</p>}
+            <div className="nr-actions">
+              {show("primary") && st.hero_cta_url && (
+                <a className="nr-button" href={st.hero_cta_url}>{st.hero_cta_text}</a>
+              )}
+              {show("hero.href") && (
+                <a className="nr-button nr-button-outline" href={link("hero.href", "/#product-video")}>
+                  {st.hero_secondary_text || text("hero.button", "دیدن ویدیوی معرفی")}
+                </a>
+              )}
+            </div>
+            {show("hero.caption3") && (
+              <p className="mt-4 text-sm text-[#69766d]">
+                {text("hero.caption3", "بدون نیاز به کارت بانکی برای شروع دوره آزمایشی")}
+              </p>
             )}
-            {show("hero.href") && <a className="site-text-link" href="/features">دیدن امکانات</a>}
+          </div>
+          {show("hero.src") && (
+            <div className="nr-hero-photo">
+              <PageImage
+                eager
+                src={link("hero.src", "/images/redesign/editorial-0.jpg")}
+                alt={text("hero.alt", "مدیر سالن در محیط کاری")}
+                className="w-full h-full object-cover"
+              />
+              <div className="nr-hero-caption">
+                <strong>{text("hero.caption2", "تمام برنامه سالن در یک پنل")}</strong>
+                <span>{text("hero.caption4", "رزرو آنلاین، خدمات و برنامه کاری")}</span>
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
+      {show("hero.chips") && site.chips.length > 0 && (
+        <div className="nr-band">
+          <div className="nr-wrap nr-band-inner">
+            {site.chips.slice(0, 4).map((chip, index) => (
+              <div className="nr-band-item" key={`${chip.title}-${index}`}>
+                <span aria-hidden="true">✓</span>
+                <span>{chip.title}</span>
+              </div>
+            ))}
           </div>
         </div>
-      </div>
-    </section>
+      )}
+    </>
   );
 }

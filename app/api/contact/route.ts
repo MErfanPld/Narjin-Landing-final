@@ -10,7 +10,7 @@ export async function POST(request: NextRequest) {
     let response: Response;
     try {
       response = await fetch(
-        'https://api.narjin.ir/landing/contact/',
+        `${process.env.NARJIN_API_URL ?? 'https://api.narjin.ir'}/landing/contact/`,
         {
           method: 'POST',
           headers: {

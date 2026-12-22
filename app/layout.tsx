@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import "@fontsource-variable/vazirmatn/index.css";
-import { getSite, pageCopy } from "@/lib/pages";
+import { getSite, getSiteError, pageCopy } from "@/lib/pages";
 import { editor } from "@/lib/editor";
+import type { CSSProperties } from "react";
+import { headers } from "next/headers";
 import "./globals.css";
+import "./redesign.css";
 import Navbar from "./components/Navbar/Navbar";
 import Footer from "./components/Footer/Footer";
 import { JsonLd, SITE_URL, intlPhone } from "@/lib/jsonld";
@@ -35,15 +38,29 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const [site, copy] = await Promise.all([getSite(), pageCopy("global")]);
-  const { show } = editor(copy);
+  const previewToken = (await headers()).get("x-narjin-global-preview") ?? undefined;
+  const [site, copy, apiError] = await Promise.all([getSite(), pageCopy("global", previewToken), getSiteError()]);
+  const { show, text, link } = editor(copy);
+  const settings = { ...site.settings };
+  for (const name of ["phone", "whatsapp", "email", "instagram", "telegram", "footer_description"] as const) {
+    settings[name] = text("setting." + name, settings[name]);
+  }
+  const primary = text("brand.primary_color", "#004532");
+  const gold = text("brand.gold_color", "#ab8754");
+  const cream = text("brand.cream_color", "#f7f5ef");
+  const colors: CSSProperties = {
+    ...( /^#[0-9a-fA-F]{6}$/.test(primary) ? { "--nr-green": primary } : {} ),
+    ...( /^#[0-9a-fA-F]{6}$/.test(gold) ? { "--nr-gold": gold } : {} ),
+    ...( /^#[0-9a-fA-F]{6}$/.test(cream) ? { "--nr-cream": cream } : {} ),
+  } as CSSProperties;
   return (
     <html lang="fa" dir="rtl">
       <head>
-        <link rel="icon" href="/images/favicon-32.png" type="image/png" sizes="32x32" />
+        <link rel="icon" href={link("brand.favicon", "/images/favicon-32.png")} type="image/png" sizes="32x32" />
         <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
       </head>
-      <body className="site-shell antialiased">
+      <body className="site-shell antialiased" style={colors}>
+        {previewToken && <meta name="robots" content="noindex,nofollow" />}
         <JsonLd
           data={[
             {
@@ -57,8 +74,8 @@ export default async function RootLayout({
                 {
                   "@type": "ContactPoint",
                   contactType: "customer support",
-                  telephone: intlPhone(site.settings.phone),
-                  email: site.settings.email || undefined,
+                  telephone: intlPhone(settings.phone),
+                  email: settings.email || undefined,
                   availableLanguage: "fa",
                 },
               ],
@@ -75,8 +92,9 @@ export default async function RootLayout({
           ]}
         />
         {show("nav") && <Navbar copy={copy} />}
+        {apiError && <div role="alert" className="bg-amber-50 border-b border-amber-300 px-4 py-2 text-center text-sm text-amber-900">اطلاعات به‌روز سایت موقتاً در دسترس نیست. لطفاً کمی بعد دوباره تلاش کنید.</div>}
         {children}
-        {show("footer") && <Footer settings={site.settings} copy={copy} />}
+        {show("footer") && <Footer settings={settings} copy={copy} />}
       </body>
     </html>
   );

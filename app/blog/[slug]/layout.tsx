@@ -27,7 +27,7 @@ export async function generateMetadata({
   const image = article.image
     ? /^https:\/\//.test(article.image)
       ? article.image
-      : `https://api.narjin.ir/${article.image.replace(/^\/+/, "")}`
+      : `${process.env.NARJIN_API_URL ?? "https://api.narjin.ir"}/${article.image.replace(/^\/+/, "")}`
     : undefined;
 
   return {
@@ -68,7 +68,7 @@ export default async function ArticleLayout({
   const image = article.image
     ? /^https:\/\//.test(article.image)
       ? article.image
-      : `https://api.narjin.ir/${article.image.replace(/^\/+/, "")}`
+      : `${process.env.NARJIN_API_URL ?? "https://api.narjin.ir"}/${article.image.replace(/^\/+/, "")}`
     : undefined;
 
   return (

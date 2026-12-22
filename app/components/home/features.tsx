@@ -1,27 +1,39 @@
+import Link from "next/link";
+import PageImage from "@/app/components/PageImage";
 import { editor, type Copy } from "@/lib/editor";
 import type { SiteContent } from "@/lib/site";
 
-const features = [
-  { title: "تقویم تیم", body: "نوبت‌ها و زمان‌های آزاد اعضای تیم را در یک جا ببینید و مدیریت کنید.", icon: "calendar_month" },
-  { title: "یادآوری پیامکی", body: "جزئیات نوبت به مشتری یادآوری می‌شود تا هماهنگی برای سالن ساده‌تر باشد.", icon: "sms" },
-  { title: "گزارش مالی", body: "وضعیت پرداخت‌ها و درآمد ثبت‌شدهٔ سالن را در پنل بررسی کنید.", icon: "bar_chart" },
+const fallback = [
+  { title: "تقویم تیم", description: "نوبت‌ها و زمان‌های آزاد اعضای تیم را یک‌جا مدیریت کنید.", icon: "calendar_month" },
+  { title: "یادآوری پیامکی", description: "جزئیات نوبت را به مشتری یادآوری کنید.", icon: "sms" },
+  { title: "گزارش مالی", description: "درآمد و وضعیت پرداخت‌های ثبت‌شده را بررسی کنید.", icon: "bar_chart" },
 ];
+const images = ["/images/redesign/editorial-0.jpg", "/images/redesign/editorial-2.jpg", "/images/redesign/editorial-3.jpg"];
 
 export default function Features({ copy, site }: { copy: Copy; site: SiteContent }) {
-  const { text } = editor(copy);
+  const { text, link, show } = editor(copy);
+  const cards = site.features.length ? site.features.slice(0, 3) : fallback;
   return (
-    <section id="features" className="site-section bg-[#f2f5ee]" aria-labelledby="features-heading">
-      <div className="site-container">
-        <div className="site-section-heading max-w-2xl">
-          <span className="site-eyebrow">{text("features.caption", "امکانات نارژین")}</span>
-          <h2 id="features-heading" className="site-heading mt-3">{site.settings.features_title}</h2>
+    <section id="features" className="nr-section" aria-labelledby="features-heading">
+      <div className="nr-wrap">
+        <div className="nr-section-head">
+          <div>
+            <span className="nr-eyebrow">{text("features.caption", "امکانات نارژین")}</span>
+            <h2 id="features-heading" className="nr-heading">{site.settings.features_title}</h2>
+            <p className="nr-lead">{text("features.body", "ابزارهایی برای برنامه‌ریزی و مدیریت روزمرهٔ سالن.")}</p>
+          </div>
+          {show("features.href") && <Link className="nr-link" href={link("features.href", "/features")}>مشاهده همه امکانات</Link>}
         </div>
-        <div className="grid gap-4 md:grid-cols-3">
-          {features.map((feature) => (
-            <article className="site-panel site-card-space" key={feature.title}>
-              <span className="material-symbols-outlined text-3xl text-[#004532]" aria-hidden="true">{feature.icon}</span>
-              <h3 className="mt-5 text-xl font-bold text-[#004532]">{feature.title}</h3>
-              <p className="mt-3 leading-8 text-[#41554a]">{feature.body}</p>
+        <div className="nr-three">
+          {cards.map((feature, index) => (
+            <article className="nr-feature-photo" key={`${feature.title}-${index}`}>
+              <PageImage
+                src={link(`features.image${index + 1}`, images[index])}
+                alt={text(`features.alt${index + 1}`, feature.title)}
+                className="w-full h-full object-cover"
+              />
+              <h3>{feature.title}</h3>
+              <p>{feature.description}</p>
             </article>
           ))}
         </div>

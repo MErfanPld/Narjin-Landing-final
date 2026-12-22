@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { getArticle } from "@/lib/articles";
+import { getArticle, fetchArticles } from "@/lib/articles";
 import ArticleClient from "./article-client";
 
 interface Props {
@@ -18,5 +18,7 @@ export default async function BlogPostPage({ params }: Props) {
     throw new Error(`Unable to load article: ${slug}`);
   }
 
-  return <ArticleClient article={result.article} />;
+  const allArticles = await fetchArticles();
+  const related = (allArticles ?? []).filter((item) => item.slug !== slug).slice(0, 3);
+  return <ArticleClient article={result.article} relatedArticles={related} />;
 }

@@ -17,8 +17,9 @@ function resolveArticleImage(src: string | null | undefined): string | null {
   if (!s) return null;
   if (s.startsWith("http://") || s.startsWith("https://")) return s;
   if (s.startsWith("//")) return `https:${s}`;
-  if (s.startsWith("/")) return `https://api.narjin.ir${s}`;
-  return `https://api.narjin.ir/${s.replace(/^\/+/, "")}`;
+  const api = process.env.NEXT_PUBLIC_NARJIN_API_URL ?? "https://api.narjin.ir";
+  if (s.startsWith("/")) return `${api}${s}`;
+  return `${api}/${s.replace(/^\/+/, "")}`;
 }
 
 function coverFor(post: Article, index: number, useFallback = false): string | null {
@@ -45,6 +46,8 @@ export default function BlogList({ copy, initialArticles }: { copy: Copy; initia
   const [previewState, setPreviewState] = useState<ViewState | null>(null);
   const [visiblePosts, setVisiblePosts] = useState(6);
   const [isLoadingMore, setIsLoadingMore] = useState(false);
+  const [query, setQuery] = useState("");
+  const [category, setCategory] = useState("all");
 
   const load = useCallback(async () => {
     setIsLoading(true);
@@ -81,10 +84,22 @@ export default function BlogList({ copy, initialArticles }: { copy: Copy; initia
   };
 
   const apiState: ViewState = isLoading ? "loading" : error ? "error" : articles.length === 0 ? "empty" : "ready";
-  const view = previewState ?? apiState;
+  const categories = [
+    { key: "all", label: text("latest.filter_all", "همه مقاله‌ها"), words: [] },
+    { key: "management", label: text("latest.filter_management", "مدیریت سالن"), words: ["مدیریت", "نوبت", "تقویم"] },
+    { key: "customers", label: text("latest.filter_customers", "مشتریان"), words: ["مشتری", "یادآوری", "ارتباط"] },
+    { key: "finance", label: text("latest.filter_finance", "گزارش مالی"), words: ["مالی", "درآمد", "پورسانت"] },
+  ];
+  const normalizedQuery = query.trim().toLocaleLowerCase("fa-IR");
+  const filtered = articles.filter((post) => {
+    const searchable = `${post.title} ${post.meta_description || ""} ${post.content.replace(/<[^>]*>/g, "")}`.toLocaleLowerCase("fa-IR");
+    const selected = categories.find((item) => item.key === category);
+    return (!normalizedQuery || searchable.includes(normalizedQuery)) && (!selected || selected.key === "all" || selected.words.some((word) => searchable.includes(word)));
+  });
+  const view = previewState ?? (apiState === "ready" && filtered.length === 0 ? "empty" : apiState);
 
-  const featured = show("featured") ? articles[0] : undefined;
-  const rest = articles.slice(featured ? 1 : 0);
+  const featured = show("featured") && !query && category === "all" ? filtered[0] : undefined;
+  const rest = filtered.slice(featured ? 1 : 0);
   const displayedPosts = rest.slice(0, visiblePosts);
   const hasMorePosts = visiblePosts < rest.length;
 
@@ -97,7 +112,7 @@ export default function BlogList({ copy, initialArticles }: { copy: Copy; initia
   };
 
   return (
-    <main className="min-h-screen bg-surface text-on-surface font-body antialiased">
+    <main className="nr-blog min-h-screen bg-surface text-on-surface font-body antialiased">
       {/* HERO */}
       {!show("hero") && (
         <div className="pt-20">
@@ -189,6 +204,16 @@ export default function BlogList({ copy, initialArticles }: { copy: Copy; initia
       {show("latest") && (
         <section className="bg-soft-mint text-on-soft-mint py-14 sm:py-20 border-t border-outline-variant">
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
+            <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+              <label className="flex items-center gap-2 rounded-md border border-[#dce1d7] bg-white px-4 py-2.5 sm:w-80">
+                <span className="material-symbols-outlined text-[#004532]" aria-hidden="true">search</span>
+                <span className="sr-only">جستجو در مقاله‌ها</span>
+                <input type="search" value={query} onChange={(event) => { setQuery(event.target.value); setVisiblePosts(6); }} placeholder={text("latest.search_placeholder", "جستجو در مقاله‌ها")} className="min-w-0 w-full bg-transparent outline-none" />
+              </label>
+              <div className="flex flex-wrap gap-2" role="group" aria-label="دسته‌بندی مقاله‌ها">
+                {categories.map((item) => <button key={item.key} type="button" onClick={() => { setCategory(item.key); setVisiblePosts(6); }} aria-pressed={category === item.key} className={category === item.key ? "rounded-md bg-[#004532] px-3 py-2 text-sm text-white" : "rounded-md border border-[#dce1d7] px-3 py-2 text-sm text-[#004532]"}>{item.label}</button>)}
+              </div>
+            </div>
             <div className="flex flex-wrap items-center justify-between gap-4 mb-8 sm:mb-10">
               <h2 className="font-headline text-headline-lg text-on-surface">
                 {text("latest.heading", "تازه‌ترین مقاله‌ها")}
