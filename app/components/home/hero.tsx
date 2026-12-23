@@ -35,7 +35,7 @@ export default function Hero({ copy, site }: { copy: Copy; site: SiteContent }) 
                 eager
                 src={link("hero.src", "/images/redesign/editorial-0.jpg")}
                 alt={text("hero.alt", "مدیر سالن در محیط کاری")}
-                className="w-full h-full object-cover"
+                className="w-full h-auto object-contain"
               />
               <div className="nr-hero-caption">
                 <strong>{text("hero.caption2", "تمام برنامه سالن در یک پنل")}</strong>

@@ -60,7 +60,7 @@ export default function ProductVideo({ copy, site }: { copy: Copy; site: SiteCon
         </div>
 
         {show("video.src") && (
-          <div className="relative rounded-[32px] overflow-hidden border border-outline-variant shadow-2xl aspect-video bg-deep-forest group">
+          <div className="overflow-hidden rounded-[20px] border border-outline-variant"><div className="nr-video-frame relative aspect-video">
             {open ? (
               embedUrl ? (
                 <iframe
@@ -84,33 +84,33 @@ export default function ProductVideo({ copy, site }: { copy: Copy; site: SiteCon
             ) : <><PageImage
               src={link("video.src", "/images/slider-2.jpg")}
               alt={text("video.alt", "نمای سالن زیبایی و آرایشگاه مدرن با مدیریت دیجیتال نارژین")}
-              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              className="nr-video-poster"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-deep-forest/90 via-deep-forest/40 to-deep-forest/20" />
 
             <button
               type="button"
               onClick={() => setOpen(true)}
               aria-label={text("video.aria_label", "پخش ویدیوی معرفی نارژین")}
-              className="absolute inset-0 m-auto w-16 h-16 sm:w-24 sm:h-24 rounded-full bg-mint text-on-mint flex items-center justify-center shadow-2xl transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-mint"
+              className="absolute inset-0 m-auto w-14 h-14 sm:w-20 sm:h-20 rounded-full bg-primary text-white flex items-center justify-center shadow-lg focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-mint"
             >
               <span className="material-symbols-outlined text-[36px] sm:text-display-md" aria-hidden="true">
                 play_arrow
               </span>
             </button>
 
-            <div className="absolute bottom-0 inset-x-0 p-4 sm:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4 text-on-deep-forest">
+            </>}
+          </div>
+            <div className="nr-video-description">
               <div>
-                <span className="inline-block rounded-full bg-dark-green/90 border border-accent/40 px-3 py-1 font-label text-label-sm text-mint mb-2">
+                <span className="nr-eyebrow">
                   {text("video.caption3", "ویدیوی معرفی پلتفرم")}
                 </span>
-                <h3 className="font-headline text-headline-sm sm:text-headline-md text-on-deep-forest">
+                <h3>
                   {text("video.subheading", "از ثبت نوبت تا تسویه حساب و گزارش ماهانه")}
                 </h3>
               </div>
-              {duration && <span className="font-mono text-mono-md text-mint tabular-nums">{duration}</span>}
+              {duration && <span className="text-sm text-primary tabular-nums">{duration}</span>}
             </div>
-            </>}
           </div>
         )}
       </div>

@@ -49,22 +49,13 @@ function sanitizeArticleContent(content: string): string {
     },
     allowedStyles: {
       "*": {
-        "font-family": [/^[a-zA-Z0-9\s,'"-]+$/],
         "color": [/^#[0-9a-fA-F]{3,8}$/, /^rgb\([0-9,\s%]+\)$/],
         "background": [/^#[0-9a-fA-F]{3,8}$/, /^rgb\([0-9,\s%]+\)$/],
         "background-color": [/^#[0-9a-fA-F]{3,8}$/, /^rgb\([0-9,\s%]+\)$/],
-        "font-size": [/^[0-9.]+(px|rem|em|%)$/],
         "font-weight": [/^(normal|bold|[1-9]00)$/],
-        "line-height": [/^[0-9.]+(px|rem|em|%)?$/],
         "text-align": [/^(left|right|center|justify)$/],
-        "margin": [/^[0-9.\s]+(px|rem|em|%)?$/],
-        "margin-top": [/^[0-9.]+(px|rem|em|%)?$/],
-        "margin-bottom": [/^[0-9.]+(px|rem|em|%)?$/],
-        "padding": [/^[0-9.\s]+(px|rem|em|%)?$/],
-        "padding-right": [/^[0-9.]+(px|rem|em|%)?$/],
         "border-right": [/^[0-9px\s#A-Za-z().,-]+$/],
         "border-radius": [/^[0-9.]+(px|rem|em|%)?$/],
-        "display": [/^(block|inline|inline-block|flex|none)$/]
       }
     },
     allowedSchemes: ["https", "mailto", "tel"],

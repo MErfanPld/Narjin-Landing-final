@@ -166,7 +166,7 @@ export default function BlogList({ copy, initialArticles }: { copy: Copy; initia
                   <img
                     src={coverFor(featured, 2, true) as string}
                     alt={featured.title || "مقاله ویژه نارژین"}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="nr-blog-cover"
                   />
                 ) : null}
               </div>
@@ -293,7 +293,7 @@ export default function BlogList({ copy, initialArticles }: { copy: Copy; initia
                                 src={img}
                                 alt={post.title || "مقاله نارژین"}
                                 loading="lazy"
-                                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                className="nr-blog-cover"
                               />
                             ) : (
                               <span

@@ -30,7 +30,7 @@ export default function Features({ copy, site }: { copy: Copy; site: SiteContent
               <PageImage
                 src={link(`features.image${index + 1}`, images[index])}
                 alt={text(`features.alt${index + 1}`, feature.title)}
-                className="w-full h-full object-cover"
+                className="w-full h-auto object-contain"
               />
               <h3>{feature.title}</h3>
               <p>{feature.description}</p>

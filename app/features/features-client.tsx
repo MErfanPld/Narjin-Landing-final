@@ -33,7 +33,7 @@ export default function FeaturesClient({ copy, faqs, features }: {
             {features.length ? <div className="nr-three">
               {features.map((feature, index) => (
                 <article className="nr-feature-photo" key={`${feature.title}-${index}`}>
-                  <PageImage src={link(`capabilities.image${index + 1}`, images[index % images.length])} alt={text(`capabilities.alt${index + 1}`, feature.title)} className="w-full h-full object-cover" />
+                  <PageImage src={link(`capabilities.image${index + 1}`, images[index % images.length])} alt={text(`capabilities.alt${index + 1}`, feature.title)} className="w-full h-auto object-contain" />
                   <h3>{feature.title}</h3><p>{feature.description}</p>
                 </article>
               ))}

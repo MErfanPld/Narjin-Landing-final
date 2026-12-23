@@ -98,9 +98,9 @@ export default function ArticleClient({ article, relatedArticles }: Props) {
             <nav aria-label="مسیر صفحه" className="nr-crumb">
               <Link href="/">خانه</Link><span aria-hidden="true">/</span>
               <Link href="/blog">مجله نارژین</Link><span aria-hidden="true">/</span>
-              <span aria-current="page">مقاله</span>
+              <span aria-current="page">جزئیات مقاله</span>
             </nav>
-            <span className="nr-eyebrow">از مجله نارژین</span>
+            <span className="nr-eyebrow nr-editorial-category">مجله نارژین · راهنمای مدیریت سالن</span>
             <h1>{article.title}</h1>
             {article.meta_description && <p className="nr-editorial-excerpt">{article.meta_description}</p>}
             <div className="nr-editorial-meta">
@@ -115,23 +115,23 @@ export default function ArticleClient({ article, relatedArticles }: Props) {
               <span className="nr-share-status" role="status">{shareStatus}</span>
             </div>
           </div>
-          <div className="nr-editorial-cover">
+          <figure className="nr-editorial-cover">
             <ArticleCover src={article.image} alt={article.title || "تصویر مقاله"} priority />
-          </div>
+          </figure>
         </div>
       </section>
 
       <section className="nr-editorial-body nr-section">
         <div className={headings.length ? "nr-wrap nr-document-grid" : "nr-wrap nr-document-grid nr-document-single"}>
           <DocumentToc title="فهرست مطالب" items={headings.map((heading) => ({ id: heading.id, label: heading.text, level: heading.level }))} activeId={activeSection} />
-          <article ref={contentRef} className="nr-editorial-copy">
+          <article ref={contentRef} className="nr-editorial-copy" aria-label="متن کامل مقاله">
             <div className="narjin-article-content" dangerouslySetInnerHTML={{ __html: article.content || "" }} />
             <div className="nr-editorial-cta">
               <div>
                 <h2>نارژین را ۱۴ روز رایگان امتحان کنید</h2>
                 <p>مدیریت کامل نوبت‌ها، پرسنل و گزارش‌های مالی سالن و آرایشگاه در یک پنل.</p>
               </div>
-              <Link href="/pricing" className="nr-button">شروع رایگان</Link>
+              <Link href="/pricing" className="nr-button">مشاهده تعرفه‌ها</Link>
             </div>
             <div className="nr-editorial-tags">
               <span>موضوعات:</span>
