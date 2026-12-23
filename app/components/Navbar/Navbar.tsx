@@ -12,6 +12,8 @@ export default function Navbar({ copy }: { copy: Copy }) {
   const [openPath, setOpenPath] = useState<string | null>(null);
   const open = openPath === pathname;
   const headerRef = useRef<HTMLElement>(null);
+  const progressRef = useRef<HTMLDivElement>(null);
+  const isArticle = /^\/blog\/[^/]+\/?$/.test(pathname);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const links = [
     { href: link("nav.href", "/"), label: text("nav.label", "خانه"), visible: show("nav.href") },
@@ -44,6 +46,43 @@ export default function Navbar({ copy }: { copy: Copy }) {
     };
   }, [open]);
 
+  // Keep the reading indicator attached to the sticky header, not floating
+  // over the article. Its length is based on the visible article body.
+  useEffect(() => {
+    if (!isArticle) return;
+    let frame = 0;
+    function updateProgress() {
+      const bar = progressRef.current;
+      const content = document.querySelector(".nr-editorial-copy .narjin-article-content");
+      const header = headerRef.current;
+      if (!bar) return;
+      if (!content || !header) {
+        bar.style.transform = "scaleX(0)";
+        return;
+      }
+      const rect = content.getBoundingClientRect();
+      const top = header.getBoundingClientRect().bottom;
+      const distance = Math.max(1, rect.height - Math.max(1, window.innerHeight - top));
+      const progress = Math.min(1, Math.max(0, (top - rect.top) / distance));
+      bar.style.transform = `scaleX(${progress})`;
+    }
+    function scheduleUpdate() {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(updateProgress);
+    }
+    scheduleUpdate();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+    const observer = new ResizeObserver(scheduleUpdate);
+    observer.observe(document.body);
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+    };
+  }, [isArticle, pathname]);
+
   const loginUrl = link("brand.login_url", "https://panel.narjin.ir");
   const signupUrl = link("brand.signup_url", "https://panel.narjin.ir");
   const signupLabel = text("nav.button", "شروع رایگان");
@@ -64,7 +103,7 @@ export default function Navbar({ copy }: { copy: Copy }) {
         </div>
         <nav id="nr-mobile-nav" className={open ? "nr-nav-links open" : "nr-nav-links"} aria-label="منوی اصلی">
           {links.map((item) => (
-            <Link key={item.href} href={item.href} aria-current={pathname === item.href ? "page" : undefined} onClick={() => setOpenPath(null)}>{item.label}</Link>
+            <Link key={item.href} href={item.href} aria-current={pathname === item.href ? "page" : isArticle && item.href === "/blog" ? "location" : undefined} onClick={() => setOpenPath(null)}>{item.label}</Link>
           ))}
           <div className="nr-mobile-actions">
             <a className="nr-button nr-button-outline" href={loginUrl}>ورود به پنل</a>
@@ -72,6 +111,7 @@ export default function Navbar({ copy }: { copy: Copy }) {
           </div>
         </nav>
       </div>
+      {isArticle && <div className="nr-reading-progress" aria-hidden="true"><div ref={progressRef} /></div>}
     </header>
   );
 }

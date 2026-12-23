@@ -169,13 +169,14 @@ button {
 
 @layer base {
   html {
-    overflow-x: hidden;
+    /* Clip horizontal overflow without creating a competing scroll container. */
+    overflow-x: clip;
     scroll-behavior: smooth;
   }
   body {
     background-color: #ffffff;
     color: #17231D;
-    overflow-x: hidden;
+    overflow-x: clip;
     max-width: 100vw;
   }
 }

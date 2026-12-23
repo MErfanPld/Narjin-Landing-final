@@ -37,7 +37,6 @@ function ArticleCover({ src, alt, priority = false }: { src?: string | null; alt
 }
 
 export default function ArticleClient({ article, relatedArticles }: Props) {
-  const progressRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLElement>(null);
   const [activeSection, setActiveSection] = useState("");
   const [shareStatus, setShareStatus] = useState("");
@@ -55,10 +54,6 @@ export default function ArticleClient({ article, relatedArticles }: Props) {
     const handleScroll = () => {
       const content = contentRef.current;
       if (!content) return;
-      const rect = content.getBoundingClientRect();
-      const available = Math.max(1, rect.height - window.innerHeight * .5);
-      const scrolled = Math.min(1, Math.max(0, (110 - rect.top) / available));
-      if (progressRef.current) progressRef.current.style.transform = `scaleX(${scrolled})`;
       let current = "";
       content.querySelectorAll("h2[id], h3[id]").forEach((section) => {
         if (section.getBoundingClientRect().top <= 150) current = section.id;
@@ -91,7 +86,6 @@ export default function ArticleClient({ article, relatedArticles }: Props) {
 
   return (
     <main className="nr-editorial">
-      <div className="nr-reading-progress" aria-hidden="true"><div ref={progressRef} /></div>
       <section className="nr-editorial-hero">
         <div className="nr-wrap nr-editorial-head">
           <div className="nr-editorial-intro">
